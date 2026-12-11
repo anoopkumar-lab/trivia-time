@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1f3cb4">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Trivia Time</title>
+<meta name="claude:search" content="A trivia quiz game with 220 questions in 11 categories, from science, space and history to food, India and words, each answer followed by a fun fact. Pick a mode on the launch screen: Classic, 60-second Blitz, 3-life Survival, untimed Chill, or 2 players taking turns on one phone. Lifelines (50:50, extra time, skip), streak multipliers, stars and best scores. Game-show look with chunky answer tiles on a cobalt stage, drawn category icons and synthesised sound effects.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a loud, friendly TV quiz show, made for thumbs on a phone.
+   IDEA: the quiz-show stage: a spotlit cobalt set, chunky lit answer buttons, a host's question card.
+   PICTURE: the big white question card with its category badge, a draining timer bar and four press-me tiles.
+   COLOUR: cobalt stage, white cards, sunflower accent; each category its own bright colour.
+   TYPE: Lilita One for titles and numbers, Nunito for questions.
+   LAYOUT: launch is title, mode chips, difficulty, then a grid of category tiles; play is one centred column. */
+:root{color-scheme:dark;--bg:#1f3cb4;--bg2:#3a62e6;--ink:#1b1740;--card:#fff;--sun:#ffc233;--good:#22b866;--bad:#ff4d4d;--soft:rgba(255,255,255,.14);--line:rgba(255,255,255,.28)}
+*{box-sizing:border-box;min-width:0}
+html,body{min-height:100%}
+body{margin:0;background:radial-gradient(120% 70% at 50% -10%,var(--bg2),var(--bg) 60%) fixed,var(--bg);color:#fff;font:600 17px/1.45 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+h1,h2,h3,.ds{font-family:"Lilita One",Nunito,sans-serif;font-weight:400;line-height:1.05;margin:0;letter-spacing:.01em}
+.hide{display:none!important}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(16px,4vw)}
+.top{display:flex;align-items:center;gap:12px;padding:14px 0 6px}
+.logo{display:flex;align-items:center;gap:10px;flex:1;cursor:pointer}
+.logo svg{width:46px;height:46px;flex:none}
+.logo h1{font-size:clamp(28px,6vw,40px);text-shadow:0 3px 0 rgba(0,0,0,.25)}
+.ib{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--soft);flex:none}
+.ib svg{width:26px;height:26px}
+.ib:hover{background:rgba(255,255,255,.24)}
+/* launch */
+.lead{margin:6px 0 18px;color:#dfe6ff;max-width:60ch}
+.lbl{font:900 15px Nunito,sans-serif;color:#cdd8ff;margin:18px 0 8px}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.mode{display:flex;gap:10px;align-items:center;text-align:left;padding:10px 12px;border-radius:16px;background:var(--soft);border:2px solid transparent;min-height:64px}
+.mode svg{width:34px;height:34px;flex:none}
+.mode b{display:block;font:400 19px "Lilita One",sans-serif}
+.mode small{display:block;font-size:13.5px;color:#dbe3ff;line-height:1.25}
+.mode[aria-pressed=true]{background:#fff;color:var(--ink);border-color:var(--sun);box-shadow:0 4px 0 var(--sun)}
+.mode[aria-pressed=true] small{color:#4a4775}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.seg{display:inline-flex;background:var(--soft);border-radius:999px;padding:4px;flex-wrap:wrap}
+.seg button{padding:8px 16px;border-radius:999px;font-weight:800;min-height:40px}
+.seg button[aria-pressed=true]{background:var(--sun);color:var(--ink)}
+.names{display:flex;gap:10px;flex-wrap:wrap}
+.names input{background:#fff;color:var(--ink);border:0;border-radius:12px;padding:8px 12px;font-size:16px;font-weight:800;width:150px;min-height:44px}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:4px}
+.cat{position:relative;background:var(--c);color:var(--ink);border-radius:20px;padding:12px 12px 14px;text-align:left;box-shadow:0 6px 0 rgba(0,0,0,.25);transition:transform .12s;display:flex;flex-direction:column;gap:6px;min-height:150px}
+.cat:hover{transform:translateY(-3px)}
+.cat:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.cat .ic{width:56px;height:56px;border-radius:16px;background:rgba(255,255,255,.55);display:grid;place-items:center}
+.cat .ic svg{width:42px;height:42px}
+.cat b{font:400 20px/1.05 "Lilita One",sans-serif}
+.cat small{font-size:13px;font-weight:800;opacity:.8;margin-top:auto}
+.meter{height:6px;border-radius:3px;background:rgba(27,23,64,.15);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--ink)}
+.tally{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:22px 0 30px}
+.tally div{background:var(--soft);border-radius:14px;padding:10px 14px}
+.tally b{display:block;font:400 26px "Lilita One",sans-serif}
+.tally span{font-size:13.5px;color:#dbe3ff}
+/* game */
+.play{max-width:720px;margin:0 auto;padding:0 16px 40px}
+.hud{display:flex;align-items:center;gap:10px;padding:12px 0}
+.chip{display:flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:999px;background:var(--soft);font-weight:800;font-size:15px;flex:1;overflow:hidden;white-space:nowrap}
+.chip .dot{width:32px;height:32px;border-radius:50%;background:var(--c);display:grid;place-items:center;flex:none}
+.chip .dot svg{width:24px;height:24px}
+.chip span{overflow:hidden;text-overflow:ellipsis}
+.score{font:400 24px "Lilita One",sans-serif;background:var(--sun);color:var(--ink);padding:4px 14px;border-radius:999px;white-space:nowrap}
+.status{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:34px;margin-bottom:8px;flex-wrap:wrap}
+.dots{display:flex;gap:5px;flex-wrap:wrap}
+.dots i{width:14px;height:14px;border-radius:50%;background:var(--soft);border:2px solid var(--line)}
+.dots i.ok{background:var(--good);border-color:var(--good)}
+.dots i.no{background:var(--bad);border-color:var(--bad)}
+.dots i.now{background:#fff;border-color:#fff}
+.hearts{display:flex;gap:4px}
+.hearts svg{width:26px;height:26px}
+.streak{font:400 18px "Lilita One",sans-serif;color:var(--sun);white-space:nowrap}
+.duel{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.pl{background:var(--soft);border-radius:14px;padding:8px 12px;border:3px solid transparent;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pl.on{background:#fff;color:var(--ink);border-color:var(--sun)}
+.pl span{font-weight:900;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pl b{font:400 22px "Lilita One",sans-serif}
+.clock{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.bar{flex:1;height:14px;border-radius:7px;background:rgba(0,0,0,.22);overflow:hidden}
+.bar i{display:block;height:100%;width:100%;background:var(--sun);border-radius:7px;transform-origin:left}
+.bar.low i{background:var(--bad)}
+.secs{font:400 26px "Lilita One",sans-serif;width:56px;text-align:right;font-variant-numeric:tabular-nums}
+.qcard{position:relative;background:var(--card);color:var(--ink);border-radius:24px;padding:22px 22px 26px;box-shadow:0 8px 0 rgba(0,0,0,.22);overflow:hidden;min-height:170px;display:flex;flex-direction:column;justify-content:center}
+.qcard .wm{position:absolute;right:-18px;bottom:-22px;width:150px;height:150px;opacity:.08;filter:brightness(0)}
+.qcard .tag{font-weight:900;font-size:14px;color:#5b5890;margin-bottom:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.qcard .lvl{padding:2px 10px;border-radius:999px;background:var(--c);color:var(--ink);font-size:13px}
+.qcard h2{font:900 clamp(21px,4.4vw,28px)/1.25 Nunito,sans-serif;position:relative;text-wrap:balance}
+.qcard.pop{animation:pop .35s ease}
+@keyframes pop{0%{transform:scale(.94);opacity:.4}100%{transform:none;opacity:1}}
+.ans{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.a{display:flex;align-items:center;gap:12px;text-align:left;background:#fff;color:var(--ink);border-radius:18px;padding:12px 14px;min-height:66px;font-weight:800;font-size:18px;line-height:1.2;box-shadow:0 5px 0 #b9c3ef;transition:transform .1s,background .2s}
+.a:hover:not(:disabled){transform:translateY(-2px)}
+.a:active:not(:disabled){transform:translateY(3px);box-shadow:0 2px 0 #b9c3ef}
+.a .lt{width:38px;height:38px;border-radius:12px;background:var(--c);display:grid;place-items:center;font:400 20px "Lilita One",sans-serif;color:var(--ink);flex:none}
+.a:disabled{cursor:default}
+.a.right{background:var(--good);color:#fff;box-shadow:0 5px 0 #13814a}
+.a.wrong{background:var(--bad);color:#fff;box-shadow:0 5px 0 #b52a2a;animation:shake .4s}
+.a.dim{opacity:.45}
+.a.gone{visibility:hidden}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.lifes{display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+.life{display:flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:var(--soft);font-weight:900;min-height:44px}
+.life svg{width:22px;height:22px}
+.life:disabled{opacity:.35;cursor:default}
+.life.used{text-decoration:line-through}
+.fact{margin-top:18px;background:var(--sun);color:var(--ink);border-radius:20px;padding:16px 18px;box-shadow:0 6px 0 rgba(0,0,0,.22);animation:pop .3s ease}
+.fact h3{font-size:24px;margin-bottom:4px}
+.fact p{margin:0 0 12px}
+.fact .dyk{font-weight:900}
+.go{background:var(--ink);color:#fff;border-radius:14px;padding:12px 22px;font:400 20px "Lilita One",sans-serif;min-height:48px;box-shadow:0 4px 0 rgba(0,0,0,.3)}
+.go:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.3)}
+.go.alt{background:#fff;color:var(--ink)}
+.keys{text-align:center;font-size:13.5px;color:#cdd8ff;margin-top:14px}
+.flash{position:fixed;inset:0;pointer-events:none;opacity:0}
+.flash.g{animation:fl .45s;background:rgba(34,184,102,.35)}
+.flash.r{animation:fl .45s;background:rgba(255,77,77,.35)}
+@keyframes fl{0%{opacity:1}100%{opacity:0}}
+/* end */
+.res{background:#fff;color:var(--ink);border-radius:26px;padding:24px 20px;text-align:center;box-shadow:0 8px 0 rgba(0,0,0,.22);margin-top:6px}
+.res .big{font:400 clamp(56px,14vw,84px)/1 "Lilita One",sans-serif;color:var(--bg)}
+.res h2{font-size:32px;margin:6px 0}
+.stars{display:flex;gap:6px;justify-content:center;margin:6px 0}
+.stars svg{width:46px;height:46px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
+.facts div{background:#eef1ff;border-radius:12px;padding:8px}
+.facts b{display:block;font:400 24px "Lilita One",sans-serif}
+.facts span{font-size:13px;color:#4a4775}
+.new{display:inline-block;background:var(--sun);border-radius:999px;padding:4px 12px;font-weight:900;font-size:14px}
+.btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.btns .go.alt{box-shadow:0 4px 0 #c9cfee;border:2px solid #e0e4fa}
+.review{margin-top:18px}
+.review summary{cursor:pointer;font:400 20px "Lilita One",sans-serif;padding:10px 0;list-style-position:inside}
+.rv{background:var(--soft);border-radius:16px;padding:12px 14px;margin-top:10px}
+.rv p{margin:0}
+.rv .q{font-weight:900}
+.rv .m{font-size:15px;margin:4px 0}
+.rv .m b.y{color:#7ff0ad}.rv .m b.n{color:#ffb0b0}
+.rv .f{font-size:14.5px;color:#dfe6ff}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.confetti i{position:absolute;top:-20px;width:10px;height:16px;border-radius:2px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@media(max-width:560px){.ans{grid-template-columns:1fr}.a{min-height:58px;font-size:17px}.qcard{padding:18px 16px 22px;min-height:140px}.cats{grid-template-columns:repeat(2,minmax(0,1fr))}.cat{min-height:140px}.facts b{font-size:20px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="launch" class="wrap">
+  <header class="top">
+    <div class="logo" id="home1" title="Trivia Time"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 8a5 5 0 0 1 5-5h26a5 5 0 0 1 5 5v22a5 5 0 0 1-5 5H22l-9 9v-9h-2a5 5 0 0 1-5-5z" fill="#ffc233"/><path d="M6 8a5 5 0 0 1 5-5h26a5 5 0 0 1 5 5v4H6z" fill="#fff" opacity=".35"/><text x="24" y="29" text-anchor="middle" font-family="Lilita One,sans-serif" font-size="24" fill="#1b1740">?</text></svg><h1>Trivia Time</h1></div>
+    <button class="ib snd" aria-label="Mute sound (M)"></button>
+  </header>
+  <p class="lead">220 questions across 11 categories, each with a fun fact. Pick a way to play, then tap a category to start.</p>
+  <div class="lbl">Way to play</div>
+  <div class="modes" id="modes"></div>
+  <div class="row" style="margin-top:14px">
+    <div class="seg" id="diffs" role="group" aria-label="Difficulty"></div>
+    <div class="names hide" id="names"><input id="n0" maxlength="14" aria-label="Player 1 name"><input id="n1" maxlength="14" aria-label="Player 2 name"></div>
+  </div>
+  <div class="lbl">Pick a category</div>
+  <div class="cats" id="cats"></div>
+  <div class="tally" id="tally"></div>
+</div>
+
+<div id="game" class="play hide">
+  <div class="hud">
+    <button class="ib" id="quit" aria-label="Back to menu (Esc)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="chip" id="chip"></div>
+    <div class="score" id="score">0</div>
+    <button class="ib snd" aria-label="Mute sound (M)"></button>
+  </div>
+  <div id="duel" class="duel hide"></div>
+  <div class="status" id="status"></div>
+  <div class="clock" id="clock"><div class="bar" id="bar"><i id="barI"></i></div><div class="secs" id="secs">20</div></div>
+  <div class="qcard" id="qcard"></div>
+  <div class="ans" id="ans"></div>
+  <div class="lifes" id="lifes"></div>
+  <div id="fact"></div>
+  <p class="keys">Keys: 1 to 4 to answer, Enter for next, M to mute</p>
+</div>
+
+<div id="end" class="play hide"></div>
+<div class="flash" id="flash"></div>
+
+<script>
+{
+/* questions: difficulty|question|answer|wrong|wrong|wrong|fun fact */
+const CATS=[
+{id:'gen',name:'General knowledge',c:'#ffc233',q:`
+1|How many days are in a leap year?|366|365|364|360|The extra day, 29 February, keeps our calendar in step with Earth's trip around the Sun.
+1|How many colours are traditionally named in a rainbow?|7|6|8|5|Isaac Newton picked seven colours, partly to match the seven notes of a musical scale.
+1|How many sides does a hexagon have?|6|5|7|8|Honeybees build hexagonal cells because the shape holds the most honey for the least wax.
+1|Which is the largest ocean on Earth?|Pacific|Atlantic|Indian|Arctic|The Pacific covers about a third of Earth's surface, more than all the land put together.
+1|How many minutes are in a day?|1,440|1,240|1,400|2,400|24 hours times 60 minutes gives 1,440 minutes, or 86,400 seconds.
+1|Which shape has exactly three sides?|Triangle|Square|Pentagon|Circle|Triangles don't bend out of shape when pushed, which is why bridges and cranes are full of them.
+2|What is the hardest natural substance?|Diamond|Quartz|Granite|Iron|Diamond is pure carbon, the same element as pencil graphite, just arranged in a far stronger crystal.
+2|In which country did the ancient Olympic Games begin?|Greece|Italy|Egypt|Turkey|The ancient Games were held at Olympia, with records going back to 776 BC.
+2|What does the "www" in a web address stand for?|World Wide Web|World Web Wide|Wide World Web|Web World Wide|Tim Berners-Lee invented the World Wide Web in 1989 while working at CERN.
+2|Which language has the most native speakers?|Mandarin Chinese|English|Spanish|Hindi|Mandarin has close to a billion native speakers. English wins only when learners are counted too.
+2|How many strings does a standard violin have?|4|5|6|3|Violin strings are tuned G, D, A and E, each a fifth apart.
+2|Which famous painting hangs behind bulletproof glass in the Louvre?|Mona Lisa|The Starry Night|The Scream|Girl with a Pearl Earring|The Mona Lisa was stolen in 1911 and missing for two years, which made it even more famous.
+2|How many keys are on a standard piano?|88|76|96|64|There are 52 white keys and 36 black keys.
+2|Which blood type is known as the universal donor?|O negative|AB positive|A positive|B negative|O negative red cells can be given to almost anyone in an emergency.
+3|Which is the only letter that doesn't appear in any US state name?|Q|Z|X|J|Every other letter turns up somewhere: Z in Arizona, X in Texas, J in New Jersey.
+3|How many squares of all sizes are on a chessboard?|204|64|100|128|There are 64 small squares, but counting every size from 1x1 up to 8x8 gives 204.
+3|What is the smallest country in the world by area?|Vatican City|Monaco|San Marino|Liechtenstein|Vatican City covers about 0.44 square kilometres, smaller than many city parks.
+3|What colour is a plane's "black box" flight recorder?|Orange|Black|Yellow|Red|It is painted bright orange so searchers can spot it after a crash.
+3|What number does the Roman numeral M stand for?|1,000|500|100|50|The Romans had no symbol for zero at all.
+3|Which country has the most time zones, counting its overseas territories?|France|Russia|USA|China|With territories scattered across the globe, France spans 12 time zones.`},
+{id:'sci',name:'Science',c:'#2ec4b6',q:`
+1|What gas do plants take in from the air to make food?|Carbon dioxide|Oxygen|Nitrogen|Helium|Plants turn carbon dioxide and water into sugar using sunlight, and give off oxygen.
+1|What is H₂O better known as?|Water|Salt|Hydrogen peroxide|Air|Each water molecule is two hydrogen atoms stuck to one oxygen atom.
+1|What force keeps us on the ground?|Gravity|Magnetism|Friction|Static electricity|On the Moon you'd weigh about a sixth as much, because its gravity is weaker.
+1|Which organ pumps blood around the body?|Heart|Lungs|Liver|Brain|An adult heart beats around 100,000 times a day.
+1|At what temperature does water boil at sea level?|100 °C|90 °C|120 °C|80 °C|High on a mountain water boils at a lower temperature, so food takes longer to cook.
+1|What is the largest organ of the human body?|Skin|Liver|Brain|Lungs|Your skin makes up roughly a sixth of your body weight.
+2|What is the chemical symbol for gold?|Au|Ag|Gd|Go|Au comes from the Latin "aurum". Ag, from "argentum", is silver.
+2|How many bones are in the adult human body?|206|186|226|300|Babies are born with around 300 bones; many fuse together as they grow.
+2|Which part of a cell is often called its powerhouse?|Mitochondria|Nucleus|Ribosome|Vacuole|Mitochondria carry a little DNA of their own, passed down only from your mother.
+2|What is the most common gas in Earth's air?|Nitrogen|Oxygen|Carbon dioxide|Argon|Air is about 78% nitrogen and only about 21% oxygen.
+2|Roughly how fast does light travel?|300,000 km per second|30,000 km per second|3,000 km per second|3 million km per second|At that speed light could circle Earth about seven and a half times in one second.
+2|Which metal is liquid at room temperature?|Mercury|Lead|Aluminium|Tin|Gallium is close behind: it melts at about 30 °C, so it can melt in your hand.
+2|What does a Geiger counter detect?|Radiation|Earthquakes|Air pressure|Magnetism|Each click is one particle of radiation passing through its tube.
+3|What is the pH of pure water?|7|0|14|5|Below 7 is acidic and above 7 is alkaline. Lemon juice is about 2.
+3|Which scientist set out the three laws of motion?|Isaac Newton|Albert Einstein|Galileo Galilei|Niels Bohr|Newton published them in 1687 in his book Principia.
+3|Which element has the symbol Fe?|Iron|Fluorine|Fermium|Lead|Fe comes from the Latin "ferrum". Iron in your blood carries oxygen around your body.
+3|How many chromosomes are in most human cells?|46|23|48|44|They come in 23 pairs, one of each pair from each parent.
+3|What is absolute zero in degrees Celsius?|−273.15 °C|−100 °C|−459.67 °C|−212 °C|Nothing can be colder. −459.67 is the same temperature in Fahrenheit.
+3|Which bone is the only one not joined to any other bone?|Hyoid|Kneecap|Stirrup|Tailbone|The U-shaped hyoid in your throat anchors your tongue.
+3|What holds the two strands of DNA together?|Hydrogen bonds|Ionic bonds|Metallic bonds|Peptide bonds|Hydrogen bonds are weak, which lets the strands unzip when DNA is copied.`},
+{id:'spc',name:'Space',c:'#b79cff',q:`
+1|Which planet is known as the Red Planet?|Mars|Jupiter|Venus|Mercury|Mars looks red because its dust is full of iron oxide, which is rust.
+1|What is the closest star to Earth?|The Sun|Proxima Centauri|Sirius|Polaris|The next nearest, Proxima Centauri, is about 4.2 light-years away.
+1|Which is the largest planet in our solar system?|Jupiter|Saturn|Neptune|Earth|More than 1,300 Earths could fit inside Jupiter.
+1|Who was the first person to walk on the Moon?|Neil Armstrong|Buzz Aldrin|Yuri Gagarin|Michael Collins|Armstrong stepped onto the Moon in July 1969, with Buzz Aldrin close behind.
+1|How many planets are in our solar system?|8|9|7|10|Pluto was reclassified as a dwarf planet in 2006.
+1|What do we call a scientist who studies stars and planets?|Astronomer|Astrologer|Geologist|Meteorologist|Meteorologists study the weather, not meteors.
+2|Which planet is famous for its bright rings?|Saturn|Uranus|Neptune|Mars|All four giant planets have rings, but Saturn's are by far the brightest, made mostly of ice.
+2|Who was the first human in space?|Yuri Gagarin|Neil Armstrong|Alan Shepard|John Glenn|Gagarin orbited Earth once on 12 April 1961, in a flight of about 108 minutes.
+2|What is the hottest planet in our solar system?|Venus|Mercury|Mars|Jupiter|Venus is farther from the Sun than Mercury, but its thick air traps heat at around 465 °C.
+2|How long does sunlight take to reach Earth?|About 8 minutes|About 8 seconds|About 8 hours|About 1 second|So you always see the Sun as it was about eight minutes ago.
+2|What is the name of our galaxy?|The Milky Way|Andromeda|Triangulum|Sombrero|The Milky Way holds somewhere between 100 and 400 billion stars.
+2|Which planet spins on its side?|Uranus|Neptune|Saturn|Mars|Uranus is tilted about 98 degrees, probably knocked over by a giant collision long ago.
+2|What is a shooting star really?|A meteor|A falling star|A comet|A satellite|Most are specks of dust no bigger than a grain of sand, burning up in the air.
+3|What is the tallest volcano in the solar system?|Olympus Mons|Mauna Kea|Mount Etna|Maxwell Montes|Olympus Mons on Mars is about 22 km high, two and a half times Mount Everest.
+3|Which moon has thick air and lakes of liquid methane?|Titan|Europa|Ganymede|Io|Titan, Saturn's largest moon, has rain, rivers and seas, but of methane instead of water.
+3|Roughly how old is the universe?|13.8 billion years|4.5 billion years|100 billion years|1 billion years|4.5 billion years is the age of Earth and the Sun.
+3|What is the edge of a black hole, past which nothing escapes, called?|Event horizon|Singularity|Accretion disc|Photon ring|Once anything crosses it, not even light can climb back out.
+3|Which space telescope launched on Christmas Day 2021?|James Webb|Hubble|Kepler|Spitzer|Webb sits about 1.5 million km from Earth and sees mostly infrared light.
+3|How many Earth days does Mercury take to orbit the Sun?|88|365|225|59|A day on Mercury, sunrise to sunrise, lasts 176 Earth days, longer than its year.
+3|What does a light-year measure?|Distance|Time|Brightness|Speed|One light-year is about 9.46 trillion kilometres.`},
+{id:'geo',name:'Geography',c:'#6cc7ff',q:`
+1|What is the capital of France?|Paris|Lyon|Marseille|Nice|The Eiffel Tower was only meant to stand for 20 years when it was built in 1889.
+1|Which is the largest continent?|Asia|Africa|North America|Europe|Asia is home to about 60% of the world's people.
+1|What is the longest river in Africa?|Nile|Congo|Niger|Zambezi|The Nile flows north through 11 countries to the Mediterranean Sea.
+1|Which country is shaped like a boot?|Italy|Spain|Greece|Portugal|The island of Sicily is the "ball" the boot looks ready to kick.
+1|What is the capital of Japan?|Tokyo|Kyoto|Osaka|Hiroshima|Kyoto was the capital for over a thousand years before Tokyo took over in 1869.
+1|Which is the smallest continent?|Australia|Europe|Antarctica|South America|It is the only continent that is also a single country.
+2|What is the largest hot desert in the world?|Sahara|Gobi|Kalahari|Thar|The largest desert of all is Antarctica, because a desert is about how little rain falls.
+2|What is the capital of Australia?|Canberra|Sydney|Melbourne|Perth|Canberra was built as a compromise because Sydney and Melbourne both wanted to be capital.
+2|Mount Everest sits on the border of Nepal and which country?|China|India|Bhutan|Pakistan|Everest is 8,849 metres tall and still rising by a few millimetres a year.
+2|Which country is said to hold about 60% of the world's lakes?|Canada|Russia|USA|Finland|Glaciers scraped out millions of hollows across Canada that filled with water.
+2|Which river flows through London?|Thames|Seine|Danube|Severn|The Thames is tidal through London, rising and falling twice a day.
+2|Which country has the most people?|India|China|USA|Indonesia|India passed China in 2023, according to United Nations estimates.
+2|The Strait of Gibraltar separates Europe from which continent?|Africa|Asia|South America|North America|At its narrowest it is only about 14 km wide.
+2|What is the capital of Canada?|Ottawa|Toronto|Vancouver|Montreal|Queen Victoria chose Ottawa in 1857, partly because it sat between English and French Canada.
+3|What is the deepest known point in the ocean?|Challenger Deep|Tonga Trench|Java Trench|Puerto Rico Trench|It lies in the Mariana Trench, nearly 11 km down.
+3|Which country has the longest coastline?|Canada|Australia|Russia|Indonesia|Canada's coastline runs for more than 200,000 km, thanks to its thousands of islands.
+3|What is the highest waterfall in the world?|Angel Falls|Niagara Falls|Victoria Falls|Iguazu Falls|Angel Falls in Venezuela drops 979 metres.
+3|Lake Baikal, the deepest lake on Earth, is in which country?|Russia|Mongolia|Kazakhstan|China|Baikal holds about a fifth of all the unfrozen fresh water on the planet.
+3|Which two countries share the longest border?|Canada and USA|Russia and China|Argentina and Chile|India and Bangladesh|It runs for about 8,900 km, including the stretch along Alaska.
+3|What is the capital of New Zealand?|Wellington|Auckland|Christchurch|Queenstown|Wellington is the southernmost capital city of any country.`},
+{id:'his',name:'History',c:'#d9a066',q:`
+1|Who was the first President of the United States?|George Washington|Abraham Lincoln|Thomas Jefferson|John Adams|Washington is the only president elected unanimously by the Electoral College.
+1|Which ancient wonder is still standing today?|Great Pyramid of Giza|Hanging Gardens of Babylon|Colossus of Rhodes|Lighthouse of Alexandria|It is the only one of the Seven Wonders of the Ancient World that survives.
+1|In which year did the Titanic sink?|1912|1905|1921|1898|It sank on its very first voyage after hitting an iceberg in the North Atlantic.
+1|Which people built Machu Picchu?|Inca|Aztec|Maya|Olmec|It was built in the 1400s high in the Andes of Peru.
+1|What did the Wright brothers achieve in 1903?|The first powered aeroplane flight|The first car|The first telephone call|The first hot-air balloon|Their first flight lasted 12 seconds and covered about 37 metres.
+1|In which year did World War II end?|1945|1944|1946|1939|The war began in 1939 and ended six years later in 1945.
+2|In which city was Julius Caesar assassinated?|Rome|Athens|Alexandria|Carthage|He was killed on the Ides of March, 15 March 44 BC.
+2|Who was the first woman to win a Nobel Prize?|Marie Curie|Florence Nightingale|Rosalind Franklin|Ada Lovelace|Curie won twice, in physics (1903) and chemistry (1911).
+2|In which year did the Berlin Wall fall?|1989|1991|1985|1979|It had divided East and West Berlin for 28 years.
+2|Which ship carried the Pilgrims to America in 1620?|Mayflower|Santa María|Endeavour|Beagle|The Santa María was Columbus's ship in 1492.
+2|Who painted the ceiling of the Sistine Chapel?|Michelangelo|Leonardo da Vinci|Raphael|Donatello|He painted it from 1508 to 1512, mostly standing on scaffolding, not lying down.
+2|Which war was fought between the northern and southern United States?|The Civil War|The War of 1812|The Revolutionary War|The Spanish–American War|It lasted from 1861 to 1865.
+2|What was the first artificial satellite, launched in 1957?|Sputnik 1|Explorer 1|Vostok 1|Apollo 1|It was about the size of a beach ball and beeped radio signals for three weeks.
+2|Which queen ruled Britain for over 63 years in the 1800s?|Queen Victoria|Elizabeth I|Mary I|Anne|Her record was only beaten by Elizabeth II, who reigned for 70 years.
+3|Who was the last active pharaoh of ancient Egypt?|Cleopatra VII|Tutankhamun|Ramesses II|Nefertiti|Cleopatra lived closer in time to the Moon landing than to the building of the Great Pyramid.
+3|Whose expedition made the first voyage around the world?|Ferdinand Magellan|Christopher Columbus|Vasco da Gama|James Cook|Magellan was killed on the way, and only 18 of his crew made it home in 1522.
+3|The Rosetta Stone helped scholars read which writing?|Egyptian hieroglyphs|Cuneiform|Linear B|Maya glyphs|It carries the same decree in hieroglyphs, Demotic and ancient Greek.
+3|Which city was buried by Mount Vesuvius in AD 79?|Pompeii|Athens|Carthage|Troy|The ash preserved the town so well that loaves of bread were found in an oven.
+3|Who first united China as its first emperor?|Qin Shi Huang|Kublai Khan|Sun Yat-sen|Confucius|He was buried with the Terracotta Army, thousands of life-size clay soldiers.
+3|What was the trade route linking China with the Mediterranean called?|The Silk Road|The Spice Way|The Amber Road|The Royal Road|Silk was only part of it; paper, gunpowder and ideas travelled along it too.`},
+{id:'ani',name:'Animals',c:'#a8e05f',q:`
+1|What is the largest animal known to have ever lived?|Blue whale|African elephant|Megalodon|Brachiosaurus|A blue whale's tongue alone can weigh as much as an elephant.
+1|How many legs does a spider have?|8|6|10|12|Insects have six legs. Spiders are arachnids, not insects.
+1|What is a baby kangaroo called?|Joey|Cub|Kid|Calf|A newborn joey is about the size of a jellybean.
+1|Which is the fastest land animal?|Cheetah|Lion|Horse|Greyhound|A cheetah can sprint at around 100 km/h, but only for about 30 seconds.
+1|What do giant pandas mostly eat?|Bamboo|Fish|Fruit|Insects|A panda can spend 12 hours a day eating.
+1|Which animal is called the "ship of the desert"?|Camel|Horse|Elephant|Donkey|A camel's hump stores fat, not water.
+2|How many hearts does an octopus have?|3|1|2|4|Two hearts pump blood through the gills and one pumps it round the body. Its blood is blue.
+2|What is the only mammal that can truly fly?|Bat|Flying squirrel|Sugar glider|Colugo|Flying squirrels and sugar gliders can only glide.
+2|Which bird lays the largest eggs?|Ostrich|Emu|Albatross|Eagle|One ostrich egg holds about as much as two dozen hen's eggs.
+2|What is a group of lions called?|A pride|A pack|A herd|A school|Lionesses do most of the hunting for the pride.
+2|What colour is a polar bear's skin?|Black|White|Pink|Grey|Its fur is actually see-through and hollow; it only looks white.
+2|How do honeybees tell each other where flowers are?|By dancing|By humming|By leaving notes of wax|By flashing their wings|The "waggle dance" shows the direction and distance of the food.
+2|Which sea creature has no brain, heart or bones?|Jellyfish|Octopus|Crab|Seahorse|Jellyfish have drifted through the oceans for over 500 million years.
+2|Which mammal lays eggs?|Platypus|Kangaroo|Koala|Armadillo|The platypus and the echidnas are the only living mammals that lay eggs.
+3|What is the fastest animal on Earth, in a dive?|Peregrine falcon|Golden eagle|Swift|Albatross|In a hunting dive a peregrine can pass 320 km/h.
+3|Which animal has the longest pregnancy?|African elephant|Blue whale|Giraffe|Rhinoceros|An elephant carries its baby for about 22 months.
+3|What is a group of flamingos called?|A flamboyance|A parade|A blush|A carnival|Flamingos are pink because of the shrimp and algae they eat.
+3|How many eyes does a honeybee have?|5|2|4|8|Two big compound eyes, plus three small simple eyes on top of its head.
+3|What is the largest living lizard?|Komodo dragon|Green iguana|Gila monster|Frilled lizard|It can grow to 3 metres long and lives on just a few Indonesian islands.
+3|Which animal has the strongest bite ever measured?|Saltwater crocodile|Great white shark|Lion|Hippopotamus|Its bite has been measured at over 16,000 newtons.`},
+{id:'spo',name:'Sports',c:'#ff7a59',q:`
+1|How many players does a football (soccer) team have on the pitch?|11|10|9|12|A match can be abandoned if a team drops below seven players.
+1|In which sport do you hit a shuttlecock?|Badminton|Tennis|Squash|Table tennis|A badminton smash can be faster than 400 km/h, the quickest in any racket sport.
+1|How many rings are on the Olympic flag?|5|4|6|7|With the white background, its colours appeared in every national flag when it was designed in 1913.
+1|In cricket, how many runs for hitting the ball over the boundary without a bounce?|6|4|5|8|If it bounces before the boundary, it's worth 4.
+1|Which sport is played at Wimbledon?|Tennis|Golf|Cricket|Polo|Wimbledon is the oldest tennis tournament in the world, first played in 1877.
+1|How many holes are in a standard round of golf?|18|9|12|21|The 18-hole round was set at St Andrews in Scotland in 1764.
+2|Which country has won the most FIFA World Cups?|Brazil|Germany|Italy|Argentina|Brazil has won five times and has played at every World Cup.
+2|How long is a marathon?|42.195 km|40 km|26 km|50 km|The odd distance comes from the 1908 London Olympics route, which ended at the royal box.
+2|In basketball, how many points is a shot from beyond the arc?|3|2|4|1|Basketball was invented in 1891 by James Naismith, using peach baskets.
+2|What is the national sport of Japan?|Sumo wrestling|Judo|Karate|Baseball|Many sumo bouts are over in less than ten seconds.
+2|How many players are on a cricket team?|11|9|12|15|A Test match can last five days and still end in a draw.
+2|In chess, which piece moves only diagonally?|Bishop|Rook|Knight|King|Each bishop stays on the same colour square for the whole game.
+2|Who has won the most Olympic gold medals?|Michael Phelps|Usain Bolt|Carl Lewis|Larisa Latynina|Phelps won 23 golds in swimming across four Olympic Games.
+2|What does the chequered flag mean in motor racing?|The race is over|Danger ahead|Come into the pits|One lap to go|It is waved first at the winner as they cross the line.
+3|How many players are on a volleyball team on court?|6|5|7|9|Volleyball was invented in 1895 as a gentler game than basketball.
+3|What is the maximum break in snooker?|147|155|100|180|180 is the top score with three darts.
+3|What was Usain Bolt's 100 m world record time, set in 2009?|9.58 seconds|9.69 seconds|9.79 seconds|9.63 seconds|9.69 was his time at the 2008 Olympics, and 9.63 at the 2012 Olympics.
+3|Where were the first modern Olympic Games held, in 1896?|Athens|Paris|London|St. Louis|About 240 athletes from 14 nations took part.
+3|What is three strikes in a row called in bowling?|A turkey|A hat-trick|A triple|An eagle|A perfect game is 12 strikes in a row, for a score of 300.
+3|Which country hosted the first Cricket World Cup, in 1975?|England|Australia|India|West Indies|The West Indies won it, beating Australia in the final at Lord's.`},
+{id:'mus',name:'Movies & music',c:'#e86bd7',q:`
+1|Which film follows a clownfish searching for his son?|Finding Nemo|Shark Tale|The Little Mermaid|Moana|Real clownfish can change from male to female.
+1|Who is the toy cowboy in Toy Story?|Woody|Buzz|Jessie|Rex|Toy Story (1995) was the first feature film made entirely by computer animation.
+1|How many strings does a standard guitar have?|6|4|5|8|A bass guitar usually has four.
+1|Which boy wizard goes to Hogwarts School?|Harry Potter|Gandalf|Merlin|Frodo Baggins|The eight Harry Potter films came out over ten years, from 2001 to 2011.
+1|What is the snowman called in Frozen?|Olaf|Sven|Kristoff|Hans|Sven is the reindeer and Kristoff the ice harvester.
+1|Which superhero is known as the "Man of Steel"?|Superman|Iron Man|Batman|Captain America|Superman first appeared in comics in 1938.
+2|Who composed the "Moonlight" Sonata?|Ludwig van Beethoven|Wolfgang Amadeus Mozart|Johann Sebastian Bach|Frédéric Chopin|Beethoven kept composing even after he had become almost completely deaf.
+2|Which band sang "Hey Jude" and "Let It Be"?|The Beatles|The Rolling Stones|Queen|ABBA|By most estimates the Beatles have sold more records than any other act.
+2|Who is known as the "King of Pop"?|Michael Jackson|Elvis Presley|Prince|Freddie Mercury|His 1982 album Thriller is the best-selling album of all time.
+2|How many musicians play in a quartet?|4|3|5|8|A string quartet is two violins, a viola and a cello.
+2|Which film series features the line "May the Force be with you"?|Star Wars|Star Trek|The Matrix|Dune|The first Star Wars film came out in 1977.
+2|Which instrument did Jimi Hendrix famously play?|Electric guitar|Drums|Saxophone|Piano|Hendrix was left-handed and often played a right-handed guitar flipped upside down.
+2|Which group sang "Dancing Queen"?|ABBA|Bee Gees|Boney M.|Fleetwood Mac|ABBA won Eurovision for Sweden in 1974 with "Waterloo".
+3|Which film won the very first Academy Award for Best Picture?|Wings|Metropolis|The Jazz Singer|Gone with the Wind|Wings was a silent film about First World War pilots.
+3|What colour are Dorothy's slippers in the 1939 film The Wizard of Oz?|Ruby red|Silver|Gold|Emerald green|In the original book they are silver; the film changed them to show off Technicolor.
+3|Who composed "The Four Seasons"?|Antonio Vivaldi|Mozart|Bach|Handel|Each of its four violin concertos comes with a poem, probably written by Vivaldi himself.
+3|What was Walt Disney's first full-length animated film?|Snow White and the Seven Dwarfs|Pinocchio|Fantasia|Bambi|It premiered in 1937, when many in Hollywood expected it to flop.
+3|How many symphonies did Beethoven complete?|9|5|12|41|The Ninth ends with the "Ode to Joy", now the anthem of the European Union.
+3|What is a scale with five notes per octave called?|Pentatonic|Chromatic|Diatonic|Octatonic|Play only the black keys of a piano and you get a pentatonic scale.
+3|Who directed Jurassic Park (1993)?|Steven Spielberg|James Cameron|George Lucas|Ridley Scott|The T. rex roar mixes sounds from a baby elephant, a tiger and an alligator.`},
+{id:'food',name:'Food & drink',c:'#ffd6a5',q:`
+1|What is the main ingredient in guacamole?|Avocado|Pea|Cucumber|Lime|Botanically, an avocado is a large berry with a single seed.
+1|Which fruit is dried to make raisins?|Grapes|Plums|Figs|Dates|Dried plums are called prunes.
+1|Which country does pizza come from?|Italy|USA|Greece|France|The Margherita pizza is said to be named after Queen Margherita, who visited Naples in 1889.
+1|After water, what is the most-drunk drink in the world?|Tea|Coffee|Milk|Cola|Billions of cups of tea are drunk around the world every day.
+1|What is sushi often wrapped in?|Seaweed|Rice paper|Lettuce|Banana leaf|The dried seaweed sheets are called nori.
+1|Which cheese tops a classic Margherita pizza?|Mozzarella|Cheddar|Parmesan|Feta|Around Naples, mozzarella is traditionally made from water buffalo milk.
+2|Which nut is used to make marzipan?|Almond|Peanut|Walnut|Cashew|Peanuts aren't nuts at all; they are legumes, like peas.
+2|What gives chilli peppers their heat?|Capsaicin|Caffeine|Citric acid|Menthol|Birds can't taste capsaicin, so they happily eat chillies and spread the seeds.
+2|Which spice is the most expensive by weight?|Saffron|Vanilla|Cardamom|Cinnamon|Each saffron thread is part of a crocus flower, picked by hand.
+2|What is tofu made from?|Soybeans|Rice|Chickpeas|Coconut|It's made a bit like cheese, by curdling soy milk and pressing the curds.
+2|Which fruit wears its seeds on the outside?|Strawberry|Raspberry|Kiwi|Blueberry|Each little "seed" is really a tiny fruit with a seed inside.
+2|What is the main ingredient in hummus?|Chickpeas|Lentils|Peas|Black beans|"Hummus" is simply the Arabic word for chickpea.
+2|Which country does paella come from?|Spain|Mexico|Italy|Portugal|It comes from Valencia, where farm workers first cooked it over open fires.
+2|Which spice gives most curry powders their yellow colour?|Turmeric|Cumin|Paprika|Cinnamon|India grows most of the world's turmeric.
+3|Which spiky fruit is so smelly it's banned on Singapore's trains?|Durian|Jackfruit|Rambutan|Lychee|Its fans call it the king of fruits.
+3|Which food can last thousands of years if sealed?|Honey|Bread|Cheese|Butter|Pots of honey thousands of years old have been found in Egyptian tombs.
+3|What does "al dente" mean for pasta?|Firm to the bite|Very soft|Cooked in butter|Served cold|It literally means "to the tooth" in Italian.
+3|Which country grows the most coffee?|Brazil|Colombia|Ethiopia|Vietnam|Brazil grows about a third of the world's coffee; Vietnam comes second.
+3|What kind of pastry are éclairs made from?|Choux|Puff|Filo|Shortcrust|Steam puffs choux pastry up and leaves it hollow, ready to fill.
+3|Restaurant "wasabi" is often really made from what?|Horseradish|Ginger|Cucumber|Green chilli|Real wasabi root is hard to grow, so most is horseradish dyed green.`},
+{id:'ind',name:'India',c:'#ff9933',q:`
+1|What is the national animal of India?|Bengal tiger|Asiatic lion|Indian elephant|Indian peafowl|India is home to about three quarters of the world's wild tigers.
+1|Who is known as the "Father of the Nation" in India?|Mahatma Gandhi|Jawaharlal Nehru|Sardar Patel|B. R. Ambedkar|Gandhi's birthday, 2 October, is also the International Day of Non-Violence.
+1|Which monument in Agra was built in memory of Mumtaz Mahal?|Taj Mahal|Red Fort|Qutub Minar|India Gate|Shah Jahan had it built in white marble; it took about 20 years.
+1|What is the national bird of India?|Peacock|Parrot|Sparrow|Kingfisher|Only the males have the long shimmering tail.
+1|How many colour stripes are on India's national flag?|3|2|4|5|The wheel in the middle is the Ashoka Chakra, with 24 spokes.
+1|In which city is the Gateway of India?|Mumbai|Delhi|Kolkata|Chennai|It was built to mark the 1911 visit of King George V and Queen Mary.
+2|Which river is considered the holiest in India?|Ganga|Yamuna|Godavari|Narmada|It flows about 2,500 km from the Himalayas to the Bay of Bengal.
+2|Who wrote India's national anthem, "Jana Gana Mana"?|Rabindranath Tagore|Bankim Chandra Chatterjee|Sarojini Naidu|Subramania Bharati|Tagore also wrote Bangladesh's national anthem and won the 1913 Nobel Prize for Literature.
+2|Which is India's largest state by area?|Rajasthan|Madhya Pradesh|Maharashtra|Uttar Pradesh|Rajasthan holds most of the Thar Desert.
+2|Which mission landed near the Moon's south pole in 2023?|Chandrayaan-3|Mangalyaan|Gaganyaan|Aditya-L1|It touched down on 23 August 2023, now marked as National Space Day.
+2|Which cricketer is known as the "Master Blaster"?|Sachin Tendulkar|Virat Kohli|MS Dhoni|Kapil Dev|He was the first player to score 100 international centuries.
+2|What is the capital of Kerala?|Thiruvananthapuram|Kochi|Kozhikode|Thrissur|Kerala has one of the highest literacy rates in India.
+2|Which classical dance comes from Tamil Nadu?|Bharatanatyam|Kathak|Kathakali|Odissi|Kathakali is from Kerala, Kathak from northern India and Odissi from Odisha.
+3|In which year did India become a republic?|1950|1947|1952|1948|The Constitution came into force on 26 January 1950, celebrated as Republic Day.
+3|Who was the first Indian to travel to space?|Rakesh Sharma|Kalpana Chawla|Sunita Williams|Shubhanshu Shukla|In 1984 he told the Prime Minister that India looked "Saare Jahan Se Achha" from space.
+3|Which Indian scientist won the 1930 Nobel Prize in Physics?|C. V. Raman|Homi Bhabha|S. N. Bose|Jagadish Chandra Bose|National Science Day, 28 February, marks his discovery of the Raman effect in 1928.
+3|Which ancient university in Bihar drew students from across Asia?|Nalanda|Takshashila|Vikramashila|Kanchipuram|Students came from as far as China and Korea; its library is said to have burned for months.
+3|Chess is believed to have begun in India under which name?|Chaturanga|Pachisi|Kabaddi|Pallanguzhi|The name means the "four parts" of an army: infantry, cavalry, elephants and chariots.
+3|What is the southern tip of mainland India?|Kanyakumari|Rameswaram|Puducherry|Kochi|There the Arabian Sea, the Bay of Bengal and the Indian Ocean meet.
+3|Which planet did India's Mangalyaan mission orbit?|Mars|Venus|Jupiter|Mercury|In 2014 India became the first country to reach Mars orbit on its first try.`},
+{id:'wor',name:'Words',c:'#ff8fa3',q:`
+1|What is the plural of "mouse"?|Mice|Mouses|Meese|Mousen|For computer mice, people say both "mice" and "mouses".
+1|What is the plural of "child"?|Children|Childs|Childes|Childrens|"Children" is one of the few English plurals ending in -en, like "oxen".
+1|How many letters are in the English alphabet?|26|24|28|25|The most common letter in English writing is E.
+1|What is a word that means the same as another word?|Synonym|Antonym|Homophone|Acronym|An antonym means the opposite.
+1|Which of these words is a palindrome?|Racecar|Raccoon|Rotten|Ranger|A palindrome reads the same backwards, like "Was it a car or a cat I saw?"
+1|What is the past tense of "run"?|Ran|Runned|Running|Runs|"Run" has hundreds of meanings in the Oxford English Dictionary, more than almost any word.
+2|What is a group of crows called?|A murder|A parliament|A pride|A gaggle|A parliament is owls, a pride is lions, and a gaggle is geese.
+2|What does "RSVP" on an invitation ask you to do?|Reply|Bring a gift|Dress smartly|Arrive early|It's short for the French "répondez s'il vous plaît", please reply.
+2|What is a haiku?|A short Japanese poem|A martial art|A type of noodle|A paper-folding craft|A classic haiku has three lines of 5, 7 and 5 syllables.
+2|What is a bibliophile?|A lover of books|A coin collector|Someone afraid of heights|A letter writer|"Biblio" comes from the Greek for book, "phile" from loving.
+2|Which language gave English the word "kindergarten"?|German|French|Dutch|Swedish|It means "children's garden".
+2|What is a word made from first letters, like NASA, called?|Acronym|Anagram|Alias|Homonym|NASA stands for National Aeronautics and Space Administration.
+2|Which word is an anagram of "listen"?|Silent|Lenses|Tilers|Stolen|"Listen" also rearranges into "tinsel" and "enlist".
+2|Which sentence uses every letter of the alphabet?|The quick brown fox jumps over the lazy dog|A stitch in time saves nine|Every good boy deserves fruit|She sells seashells by the seashore|A sentence like this is called a pangram, used for testing typewriters and fonts.
+2|In the word "pneumonia", which letter is silent?|P|N|M|U|"Pneumo" comes from the Greek word for lungs.
+3|What is the fear of spiders called?|Arachnophobia|Agoraphobia|Claustrophobia|Acrophobia|Acrophobia is a fear of heights; claustrophobia a fear of tight spaces.
+3|"Schadenfreude" is a German word for what feeling?|Joy at someone else's bad luck|Longing for faraway places|Cosy comfort|Fear of missing out|Longing for faraway places is "wanderlust", another German word English borrowed.
+3|What is another name for the # symbol?|Octothorpe|Ampersand|Asterisk|Caret|& is the ampersand, * the asterisk and ^ the caret.
+3|What does "ad hoc" mean?|For this purpose only|Before noon|In the beginning|And so on|It's Latin. "And so on" is "et cetera", or etc.
+3|Which languages gave English "shampoo", "jungle" and "pyjamas"?|Hindi and Urdu|Arabic|Malay|Portuguese|"Shampoo" comes from "champo", meaning to press or massage.`}
+];
+const MIX={id:'mix',name:'Mix it up',c:'#f4f1ff'};
+const Q={};
+CATS.forEach(c=>{c.qs=c.q.trim().split('\n').map((l,i)=>{const p=l.split('|');const o={id:c.id+i,cat:c.id,d:+p[0],q:p[1],a:p[2],w:[p[3],p[4],p[5]],f:p[6]};Q[o.id]=o;return o.id})});
+const catOf=id=>id==='mix'?MIX:CATS.find(c=>c.id===id);
+
+/* icons, drawn on a 48 grid; class k takes the category colour */
+const W='#1b1740';
+const ICON={
+gen:`<path d="M24 5a13 13 0 0 0-8 23.3c1.8 1.5 3 3.6 3 5.7h10c0-2.1 1.2-4.2 3-5.7A13 13 0 0 0 24 5z" fill="${W}"/><path d="M19 37h10v3H19zM20 42h8a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2z" fill="${W}"/><path d="M17 17a7 7 0 0 1 7-6" stroke="var(--c)" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+sci:`<path d="M18 5h12v3h-2v11l11 18a4 4 0 0 1-3.4 6H12.4A4 4 0 0 1 9 37l11-18V8h-2z" fill="${W}"/><path d="M14.5 31h19l3 5a2 2 0 0 1-1.7 3H13.2a2 2 0 0 1-1.7-3z" fill="var(--c)"/><circle cx="21" cy="26" r="2" fill="var(--c)"/><circle cx="26" cy="22" r="1.4" fill="var(--c)"/>`,
+spc:`<circle cx="24" cy="24" r="12" fill="${W}"/><path d="M14 21c6 2 14 2 20-1" stroke="var(--c)" stroke-width="2.5" fill="none"/><ellipse cx="24" cy="25" rx="21" ry="6" fill="none" stroke="${W}" stroke-width="3" transform="rotate(-18 24 25)"/><circle cx="40" cy="8" r="2" fill="${W}"/><circle cx="7" cy="40" r="1.5" fill="${W}"/>`,
+geo:`<circle cx="24" cy="24" r="18" fill="${W}"/><path d="M13 14c4 1 6 4 5 7s2 5 0 8-4 2-5 6M30 9c-2 3 0 5 3 6s4 4 2 7-1 6 2 8" stroke="var(--c)" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+his:`<path d="M8 12L24 4l16 8z" fill="${W}"/><rect x="8" y="13" width="32" height="4" rx="1" fill="${W}"/><g fill="${W}"><rect x="11" y="19" width="5" height="18"/><rect x="21.5" y="19" width="5" height="18"/><rect x="32" y="19" width="5" height="18"/></g><rect x="6" y="38" width="36" height="5" rx="1.5" fill="${W}"/>`,
+ani:`<ellipse cx="24" cy="32" rx="10" ry="9" fill="${W}"/><ellipse cx="11" cy="21" rx="4.5" ry="6" transform="rotate(-20 11 21)" fill="${W}"/><ellipse cx="19" cy="12" rx="4.5" ry="6" fill="${W}"/><ellipse cx="29" cy="12" rx="4.5" ry="6" fill="${W}"/><ellipse cx="37" cy="21" rx="4.5" ry="6" transform="rotate(20 37 21)" fill="${W}"/>`,
+spo:`<circle cx="24" cy="24" r="18" fill="${W}"/><path d="M24 17l7 5-2.7 8h-8.6L17 22z" fill="var(--c)"/><path d="M24 17V7M31 22l9-3M28.3 30l5 8M19.7 30l-5 8M17 22l-9-3" stroke="var(--c)" stroke-width="2.5"/>`,
+mus:`<path d="M17 12l22-6v26" stroke="${W}" stroke-width="4" fill="none" stroke-linejoin="round"/><path d="M17 12v24" stroke="${W}" stroke-width="4"/><path d="M17 12l22-6v7l-22 6z" fill="${W}"/><ellipse cx="12" cy="37" rx="7" ry="5.5" fill="${W}"/><ellipse cx="34" cy="33" rx="7" ry="5.5" fill="${W}"/>`,
+food:`<path d="M6 12c11-6 25-6 36 0L24 44z" fill="${W}"/><path d="M6 12c11-6 25-6 36 0l-2 4c-10-5-22-5-32 0z" fill="var(--c)" opacity=".55"/><circle cx="19" cy="21" r="3.5" fill="var(--c)"/><circle cx="29" cy="24" r="3" fill="var(--c)"/><circle cx="24" cy="33" r="2.8" fill="var(--c)"/>`,
+ind:(()=>{let s='<circle cx="24" cy="24" r="18" fill="none" stroke="'+W+'" stroke-width="4"/><circle cx="24" cy="24" r="4" fill="'+W+'"/>';for(let i=0;i<24;i++){const a=i*Math.PI/12;s+=`<line x1="24" y1="24" x2="${(24+16*Math.cos(a)).toFixed(1)}" y2="${(24+16*Math.sin(a)).toFixed(1)}" stroke="${W}" stroke-width="1.6"/>`}return s})(),
+wor:`<path d="M5 10a5 5 0 0 1 5-5h28a5 5 0 0 1 5 5v19a5 5 0 0 1-5 5H20l-9 8v-8a5 5 0 0 1-6-5z" fill="${W}"/><text x="24" y="27" text-anchor="middle" font-family="Lilita One,sans-serif" font-size="17" fill="var(--c)">Aa</text>`,
+mix:`<rect x="7" y="7" width="34" height="34" rx="8" fill="#1b1740" transform="rotate(10 24 24)"/><g fill="#fff" transform="rotate(10 24 24)"><circle cx="15" cy="15" r="3.3"/><circle cx="33" cy="15" r="3.3"/><circle cx="24" cy="24" r="3.3"/><circle cx="15" cy="33" r="3.3"/><circle cx="33" cy="33" r="3.3"/></g>`};
+const svg=(id,cls='')=>`<svg viewBox="0 0 48 48" class="${cls}" aria-hidden="true">${ICON[id]}</svg>`;
+const UI={
+on:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg>',
+off:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/><path d="M16 9l5 6M21 9l-5 6"/></svg>',
+heart:c=>`<svg viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" fill="${c}"/></svg>`,
+star:on=>`<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" fill="${on?'#ffc233':'#e3e6f7'}" stroke="${on?'#e0a100':'#cfd4ee'}" stroke-width="1.2" stroke-linejoin="round"/></svg>`,
+fifty:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#ffc233"/><text x="12" y="16" text-anchor="middle" font-family="Lilita One,sans-serif" font-size="10" fill="#1b1740">50</text></svg>',
+time:'<svg viewBox="0 0 24 24" fill="none" stroke="#ffc233" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M10 2h4"/></svg>',
+skip:'<svg viewBox="0 0 24 24" fill="#ffc233"><path d="M4 5l9 7-9 7zM13 5l9 7-9 7z"/></svg>'};
+const MODES={
+classic:{name:'Classic',sub:'10 questions, 20 seconds each',n:10,time:20,life:1,ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M10 2h4"/></svg>'},
+blitz:{name:'Blitz',sub:'60 seconds, as many as you can',clock:60,ic:'<svg viewBox="0 0 24 24" fill="#ffc233" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>'},
+survival:{name:'Survival',sub:'3 lives, gets harder as you go',time:15,lives:3,life:1,ic:'<svg viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" fill="#ff4d4d"/></svg>'},
+chill:{name:'Chill',sub:'10 questions, no clock',n:10,time:0,life:1,ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z" fill="#ffc233"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16M8 2.5c-1 1.5 1 2 0 3.5M12 2.5c-1 1.5 1 2 0 3.5"/></svg>'},
+duel:{name:'2 players',sub:'Take turns, 8 questions each',n:16,time:20,ic:'<svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3.5" fill="#ffc233"/><circle cx="16.5" cy="8" r="3.5" fill="#ff6fae"/><path d="M2 20a6 6 0 0 1 12 0zM10.5 20a6 6 0 0 1 12 0z" fill="currentColor"/></svg>'}};
+const DIFFS=[['any','Any'],['1','Easy'],['2','Medium'],['3','Hard']];
+const LETTERS=['A','B','C','D'],LCOL=['#ff7a59','#ffc233','#2ec4b6','#ff6fae'];
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+
+let prefs=Object.assign({mode:'classic',diff:'any',names:['Player 1','Player 2']},ls.get('triv-prefs',{}));
+let stats=Object.assign({games:0,answered:0,correct:0,bestStreak:0,best:{},cat:{}},ls.get('triv-stats',{}));
+let seen=ls.get('triv-seen',[]);
+let muted=ls.get('triv-mute',false);
+let G=null,clk=null,raf=0,lastSec=-1,blitzT=0;
+
+/* sound: synthesised with Web Audio */
+let ac;
+function tone(f,t=0,d=.15,type='sine',v=.18,f2){if(muted)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();
+ const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+t;o.type=type;o.frequency.setValueAtTime(f,s);if(f2)o.frequency.exponentialRampToValueAtTime(f2,s+d);
+ g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(v,s+.01);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+d+.02)}catch(e){}}
+const S={tap:()=>tone(700,0,.05,'triangle',.08),
+ start:()=>[392,523,659,784].forEach((f,i)=>tone(f,i*.08,.18,'triangle',.14)),
+ right:n=>{const b=[523,587,659,784,880,1047][Math.min(n-1,5)]||523;tone(b,0,.12,'triangle',.16);tone(b*1.5,.09,.2,'triangle',.14)},
+ wrong:()=>{tone(220,0,.18,'square',.07,150);tone(160,.14,.25,'square',.07,110)},
+ tick:hi=>tone(hi?1400:1000,0,.04,'square',.05),
+ life:()=>tone(300,0,.3,'sine',.14,1200),
+ bonus:()=>[784,988,1175].forEach((f,i)=>tone(f,i*.07,.18,'sine',.14)),
+ win:()=>[523,659,784,1047,784,1047,1319].forEach((f,i)=>tone(f,i*.1,.3,'triangle',.15)),
+ over:()=>[392,330,262,196].forEach((f,i)=>tone(f,i*.16,.3,'sawtooth',.06))};
+function drawSnd(){document.querySelectorAll('.snd').forEach(b=>{b.innerHTML=muted?UI.off:UI.on;b.setAttribute('aria-label',muted?'Turn sound on (M)':'Mute sound (M)')})}
+function toggleSnd(){muted=!muted;ls.set('triv-mute',muted);drawSnd();S.tap()}
+
+function show(id){['launch','game','end'].forEach(s=>$(s).classList.toggle('hide',s!==id));scrollTo(0,0)}
+
+/* launch screen */
+function renderLaunch(){
+ $('modes').innerHTML=Object.entries(MODES).map(([k,m])=>`<button class="mode" data-mode="${k}" aria-pressed="${prefs.mode===k}">${m.ic}<span><b>${m.name}</b><small>${m.sub}</small></span></button>`).join('');
+ $('diffs').innerHTML=DIFFS.map(([k,l])=>`<button data-diff="${k}" aria-pressed="${prefs.diff===k}">${l}</button>`).join('');
+ $('names').classList.toggle('hide',prefs.mode!=='duel');$('n0').value=prefs.names[0];$('n1').value=prefs.names[1];
+ $('cats').innerHTML=[...CATS,MIX].map(c=>{const s=c.id==='mix'?{a:stats.answered,c:stats.correct}:(stats.cat[c.id]||{a:0,c:0});const best=stats.best[prefs.mode+'-'+c.id];
+  const pct=s.a?Math.round(s.c/s.a*100):0;
+  const note=best?`Best ${fmt(best)}`:s.a?`${pct}% right`:(c.id==='mix'?'All 220 questions':'20 questions');
+  return `<button class="cat" data-cat="${c.id}" style="--c:${c.c}"><span class="ic">${svg(c.id)}</span><b>${esc(c.name)}</b><small>${note}</small><span class="meter" title="${pct}% answered right"><i style="width:${pct}%"></i></span></button>`}).join('');
+ const acc=stats.answered?Math.round(stats.correct/stats.answered*100)+'%':'–';
+ $('tally').innerHTML=[[stats.games,'games played'],[stats.correct,'right answers'],[acc,'accuracy'],[stats.bestStreak,'best streak']].map(([v,l])=>`<div><b>${typeof v==='number'?fmt(v):v}</b><span>${l}</span></div>`).join('');
+}
+function savePrefs(){ls.set('triv-prefs',prefs)}
+
+/* question picking: unseen first, then the rest */
+function pool(cat,diff){let ids=cat==='mix'?Object.keys(Q):catOf(cat).qs.slice();if(diff!=='any'){const f=ids.filter(id=>Q[id].d==diff);if(f.length>=4)ids=f}return ids}
+function freshFirst(ids){const s=new Set(seen);const a=shuffle(ids.filter(i=>!s.has(i))),b=shuffle(ids.filter(i=>s.has(i)));return a.concat(b)}
+function buildList(mode,cat,diff){
+ if(mode==='survival'){const ids=pool(cat,'any');return [1,2,3].flatMap(d=>freshFirst(ids.filter(i=>Q[i].d===d)))}
+ let ids=freshFirst(pool(cat,diff));const need=MODES[mode].n||ids.length;
+ if(ids.length<need+3){const extra=freshFirst(pool(cat,'any').filter(i=>!ids.includes(i)));ids=ids.concat(extra)}
+ return ids}
+function markSeen(id){if(!seen.includes(id))seen.push(id);const total=Object.keys(Q).length;if(seen.length>=total)seen=[id];ls.set('triv-seen',seen)}
+
+function startGame(cat){
+ const m=MODES[prefs.mode];
+ G={mode:prefs.mode,cat,diff:prefs.diff,list:buildList(prefs.mode,cat,prefs.diff),ptr:0,i:0,cur:null,opts:[],gone:[],
+  sc:[0,0],ok:[0,0],st:[0,0],bst:0,lives:m.lives||0,ll:m.life?{fifty:1,time:m.time?1:0,skip:1}:null,
+  left:(m.clock||m.time||0)*1000,log:[],phase:'ask',last:null,names:prefs.names.slice()};
+ show('game');S.start();ask();}
+
+const timed=()=>G&&(MODES[G.mode].time||G.mode==='blitz');
+function ask(){
+ if(G.ptr>=G.list.length){if(G.mode==='blitz'||G.mode==='survival'){G.list=G.list.concat(freshFirst(pool(G.cat,'any')))}else return finish()}
+ G.cur=G.list[G.ptr++];const q=Q[G.cur];G.opts=shuffle([q.a,...q.w]);G.gone=[];G.phase='ask';G.last=null;
+ if(MODES[G.mode].time)G.left=MODES[G.mode].time*1000;
+ render(true);if(timed()&&!clk)runClock();}
+
+/* clock */
+function remaining(){return clk?clk.base-(performance.now()-clk.t0):G.left}
+function runClock(){clk={t0:performance.now(),base:G.left};lastSec=-1;cancelAnimationFrame(raf);raf=requestAnimationFrame(loop)}
+function stopClock(){if(clk){G.left=Math.max(0,remaining());clk=null}cancelAnimationFrame(raf)}
+function drawClock(){if(!G)return;const tot=(MODES[G.mode].clock||MODES[G.mode].time||1)*1000,r=Math.max(0,remaining());
+ $('barI').style.transform=`scaleX(${Math.min(1,r/tot)})`;const s=Math.ceil(r/1000);$('secs').textContent=s;$('bar').classList.toggle('low',s<=5);return s}
+function loop(){if(!clk)return;const s=drawClock();if(s!==lastSec){if(s<=5&&s>0&&lastSec!==-1)S.tick(s<=3);lastSec=s}
+ if(remaining()<=0){stopClock();drawClock();if(G.mode==='blitz')return finish();return answer(-1)}raf=requestAnimationFrame(loop)}
+
+function mult(st){return st>=6?3:st>=3?2:1}
+function answer(k){
+ if(!G||G.phase!=='ask')return;const q=Q[G.cur],p=G.mode==='duel'?G.i%2:0;
+ const blitz=G.mode==='blitz';if(!blitz)stopClock();
+ const pick=k<0?null:G.opts[k],ok=pick===q.a,secs=blitz?0:Math.ceil(G.left/1000);
+ let pts=0;
+ if(ok){G.st[p]++;G.ok[p]++;pts=Math.round((100+(MODES[G.mode].time?secs*5:0))*mult(G.st[p]));G.sc[p]+=pts;G.bst=Math.max(G.bst,G.st[p]);S.right(G.st[p])}
+ else{G.st[p]=0;S.wrong();if(G.mode==='survival')G.lives--;if(blitz&&clk)clk.base-=3000}
+ let bonus=false;if(ok&&G.mode==='survival'&&G.ok[0]%10===0&&G.lives<5){G.lives++;bonus=true;setTimeout(S.bonus,250)}
+ G.log.push({id:q.id,pick,ok,p,pts});G.i++;markSeen(q.id);
+ const cs=stats.cat[q.cat]||(stats.cat[q.cat]={a:0,c:0});cs.a++;if(ok)cs.c++;stats.answered++;if(ok)stats.correct++;
+ G.last={k,ok,pts,timeout:k<0,bonus};G.phase='reveal';
+ const fl=$('flash');fl.className='flash';void fl.offsetWidth;fl.className='flash '+(ok?'g':'r');
+ render(false);
+ if(blitz){clearTimeout(blitzT);blitzT=setTimeout(()=>{if(G&&G.phase==='reveal'&&clk)ask()},ok?380:700)}}
+function next(){if(!G||G.phase!=='reveal'||G.mode==='blitz')return;
+ if(G.mode==='survival'&&G.lives<=0)return finish();
+ if(MODES[G.mode].n&&G.i>=MODES[G.mode].n)return finish();ask()}
+
+/* lifelines */
+function useLife(t){if(!G||G.phase!=='ask'||!G.ll||!G.ll[t])return;G.ll[t]=0;S.life();const q=Q[G.cur];
+ if(t==='fifty'){G.gone=shuffle(G.opts.map((o,i)=>i).filter(i=>G.opts[i]!==q.a)).slice(0,2);render(false)}
+ if(t==='time'){if(clk)clk.base+=10000;render(false)}
+ if(t==='skip'){stopClock();ask()}}
+
+function render(fresh){
+ const m=MODES[G.mode],c=catOf(G.cat),q=Q[G.cur],qc=catOf(q.cat),p=G.mode==='duel'?(G.phase==='ask'?G.i%2:G.log[G.log.length-1].p):0;
+ $('chip').style.setProperty('--c',c.c);
+ $('chip').innerHTML=`<span class="dot">${svg(c.id)}</span><span>${esc(c.name)} · ${m.name}</span>`;
+ $('score').textContent=fmt(G.mode==='duel'?G.sc[p]:G.sc[0]);
+ $('duel').classList.toggle('hide',G.mode!=='duel');$('score').classList.toggle('hide',G.mode==='duel');
+ if(G.mode==='duel')$('duel').innerHTML=[0,1].map(i=>`<div class="pl${i===p?' on':''}"><span>${esc(G.names[i])}</span><b>${fmt(G.sc[i])}</b></div>`).join('');
+ const st=G.st[p];
+ let left='';
+ if(m.n){const per=G.mode==='duel'?2:1;left=`<div class="dots" aria-label="Question ${Math.min(G.i+(G.phase==='ask'?1:0),m.n)} of ${m.n}">${Array.from({length:m.n},(_,i)=>{const l=G.log[i];return `<i class="${l?(l.ok?'ok':'no'):i===G.i?'now':''}"></i>`}).join('')}</div>`}
+ else if(G.mode==='survival')left=`<div class="hearts" aria-label="${G.lives} lives">${Array.from({length:Math.max(3,G.lives)},(_,i)=>UI.heart(i<G.lives?'#ff4d4d':'rgba(255,255,255,.22)')).join('')}</div><span>${G.ok[0]} right</span>`;
+ else left=`<span class="ds" style="font-size:20px">${G.ok[0]} right</span>`;
+ $('status').innerHTML=`<div class="row">${left}</div>${st>=3?`<span class="streak">${st} in a row · x${mult(st)}</span>`:''}`;
+ $('clock').classList.toggle('hide',!timed());if(timed())drawClock();
+ const lv=['','Easy','Medium','Hard'][q.d];
+ if(fresh||!$('qcard').dataset.id||$('qcard').dataset.id!==q.id){
+  $('qcard').dataset.id=q.id;$('qcard').style.setProperty('--c',qc.c);
+  $('qcard').innerHTML=`${svg(qc.id,'wm')}<div class="tag">${G.mode==='duel'?esc(G.names[p])+"'s turn · ":''}${G.cat==='mix'?esc(qc.name)+' · ':''}<span class="lvl">${lv}</span></div><h2>${esc(q.q)}</h2>`;
+ 
+  $('qcard').classList.remove('pop');void $('qcard').offsetWidth;$('qcard').classList.add('pop')}
+ const L=G.last;
+ $('ans').innerHTML=G.opts.map((o,i)=>{let cl='a';if(G.gone.includes(i))cl+=' gone';
+  if(G.phase==='reveal'){if(o===q.a)cl+=' right';else if(L&&L.k===i)cl+=' wrong';else cl+=' dim'}
+  return `<button class="${cl}" data-k="${i}" ${G.phase!=='ask'?'disabled':''}><b class="lt" style="--c:${LCOL[i]}">${LETTERS[i]}</b><span>${esc(o)}</span></button>`}).join('');
+ $('lifes').innerHTML=G.ll?[['fifty','50:50'],['time','+10 s'],['skip','Skip']].filter(([t])=>t!=='time'||m.time).map(([t,l])=>`<button class="life${G.ll[t]?'':' used'}" data-life="${t}" ${G.ll[t]&&G.phase==='ask'?'':'disabled'} aria-label="Lifeline ${l}">${UI[t]}${l}</button>`).join(''):'';
+ let f='';
+ if(G.phase==='reveal'&&G.mode!=='blitz'){
+  const over=(G.mode==='survival'&&G.lives<=0)||(m.n&&G.i>=m.n);
+  const h=L.ok?(['Correct!','Nailed it!','Spot on!','Brilliant!'][Math.random()*4|0]+` +${fmt(L.pts)}`):L.timeout?"Time's up!":'Not quite!';
+  const nextLbl=over?'See results':G.mode==='duel'?`${esc(G.names[G.i%2])}, you're up`:'Next question';
+  f=`<div class="fact"><h3>${h}</h3>${L.ok?'':`<p>The answer is <b>${esc(q.a)}</b>.</p>`}${L.bonus?'<p><b>10 right! You earned an extra life.</b></p>':''}<p><span class="dyk">Did you know?</span> ${esc(q.f)}</p><button class="go" id="next">${nextLbl}</button></div>`}
+ $('fact').innerHTML=f;
+ if(f&&!fresh){const n=$('next');n.focus({preventScroll:true});setTimeout(()=>n.scrollIntoView({block:'nearest',behavior:'smooth'}),60)}
+}
+
+/* results */
+function starsOf(){const m=G.mode,c=G.ok[0];
+ if(m==='blitz')return c>=15?3:c>=10?2:c>=5?1:0;if(m==='survival')return c>=25?3:c>=15?2:c>=6?1:0;
+ const r=c/Math.max(1,G.log.length);return r>=.9?3:r>=.6?2:r>=.3?1:0}
+function finish(){
+ stopClock();clearTimeout(blitzT);if(!G)return;G.phase='end';
+ const m=MODES[G.mode],c=catOf(G.cat),key=G.mode+'-'+G.cat;
+ stats.games++;stats.bestStreak=Math.max(stats.bestStreak,G.bst);
+ let html='';
+ if(G.mode==='duel'){
+  const [a,b]=G.sc,w=a===b?-1:a>b?0:1;
+  html=`<div class="res"><div class="stars">${UI.star(1)}</div><h2>${w<0?"It's a draw!":esc(G.names[w])+' wins!'}</h2>
+  <div class="facts" style="grid-template-columns:1fr 1fr">${[0,1].map(i=>`<div><b>${fmt(G.sc[i])}</b><span>${esc(G.names[i])}: ${G.ok[i]} of 8 right</span></div>`).join('')}</div>`;
+  ls.set('triv-stats',stats);
+ }else{
+  const sc=G.sc[0],prev=stats.best[key]||0,isNew=sc>prev&&sc>0;if(isNew)stats.best[key]=sc;ls.set('triv-stats',stats);
+  const s=starsOf(),title=['Warming up','Getting there','Brainbox','Trivia legend'][s];
+  const total=G.log.length;
+  html=`<div class="res"><div class="stars">${[0,1,2].map(i=>UI.star(i<s)).join('')}</div><h2>${title}</h2><div class="big">${fmt(sc)}</div>
+  ${isNew?'<span class="new">New best score</span>':prev?`<span style="color:#4a4775;font-weight:800">Best: ${fmt(prev)}</span>`:''}
+  <div class="facts"><div><b>${G.ok[0]}${G.mode==='blitz'||G.mode==='survival'?'':'/'+total}</b><span>right</span></div><div><b>${total?Math.round(G.ok[0]/total*100):0}%</b><span>accuracy</span></div><div><b>${G.bst}</b><span>best streak</span></div></div>`;
+  if(s>=2)setTimeout(confetti,200);
+ }
+ html+=`<div class="btns"><button class="go" id="again">Play again</button><button class="go alt" id="menu">Change category</button></div></div>`;
+ html+=`<details class="review"><summary>Review the answers (${G.log.length})</summary>${G.log.map(l=>{const q=Q[l.id];return `<div class="rv"><p class="q">${G.mode==='duel'?esc(G.names[l.p])+': ':''}${esc(q.q)}</p><p class="m">${l.ok?`<b class="y">✓ ${esc(q.a)}</b>`:`<b class="n">✗ ${l.pick?esc(l.pick):'No answer'}</b> · answer: <b class="y">${esc(q.a)}</b>`}</p><p class="f">${esc(q.f)}</p></div>`}).join('')}</details>`;
+ $('end').innerHTML=`<div class="hud"><button class="ib" id="quit2" aria-label="Back to menu"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="chip" style="--c:${c.c}"><span class="dot">${svg(c.id)}</span><span>${esc(c.name)} · ${m.name}</span></div><button class="ib snd"></button></div>${html}`;
+ drawSnd();show('end');(G.mode==='duel'||starsOf()>=2)?S.win():S.over();
+}
+function confetti(){const box=document.createElement('div');box.className='confetti';const cols=['#ffc233','#ff6fae','#2ec4b6','#ff7a59','#fff','#b79cff'];
+ box.innerHTML=Array.from({length:60},()=>`<i style="left:${Math.random()*100}%;background:${cols[Math.random()*cols.length|0]};animation-duration:${2+Math.random()*2}s;animation-delay:${Math.random()*.6}s"></i>`).join('');
+ document.body.appendChild(box);setTimeout(()=>box.remove(),4800)}
+function toMenu(){stopClock();clearTimeout(blitzT);G=null;renderLaunch();show('launch')}
+
+/* events */
+document.addEventListener('click',e=>{const t=e.target.closest('button,.logo');if(!t)return;
+ if(t.classList.contains('snd'))return toggleSnd();
+ if(t.dataset.mode){prefs.mode=t.dataset.mode;savePrefs();S.tap();return renderLaunch()}
+ if(t.dataset.diff){prefs.diff=t.dataset.diff;savePrefs();S.tap();return renderLaunch()}
+ if(t.dataset.cat)return startGame(t.dataset.cat);
+ if(t.dataset.k!=null)return answer(+t.dataset.k);
+ if(t.dataset.life)return useLife(t.dataset.life);
+ if(t.id==='next')return next();
+ if(t.id==='quit'||t.id==='quit2'||t.id==='menu'||t.id==='home1')return toMenu();
+ if(t.id==='again'){const c=G.cat;prefs.mode=G.mode;return startGame(c)}});
+['n0','n1'].forEach((id,i)=>$(id).addEventListener('input',e=>{prefs.names[i]=e.target.value.trim()||('Player '+(i+1));savePrefs()}));
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;const k=e.key.toLowerCase();
+ if(k==='m')return toggleSnd();
+ if(k==='escape'&&G)return toMenu();
+ if(G&&G.phase==='ask'){const i='1234'.indexOf(k)>=0?'1234'.indexOf(k):'abcd'.indexOf(k);if(i>=0&&!G.gone.includes(i)){e.preventDefault();answer(i)}}
+ else if(G&&G.phase==='reveal'&&(k==='enter'||k===' ')&&e.target.id!=='next'){e.preventDefault();next()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&G&&G.phase==='ask'&&clk&&G.mode!=='blitz'){stopClock()}else if(!document.hidden&&G&&G.phase==='ask'&&!clk&&timed())runClock()});
+
+window.claude?.hot?.snapshot?.(()=>{if(G&&clk)G.left=Math.max(0,remaining());return {G:G&&G.phase!=='end'?G:null}});
+function start(data){drawSnd();renderLaunch();
+ if(data&&data.G&&Q[data.G.cur]){G=data.G;show('game');if(G.phase==='ask'){render(true);if(timed())runClock()}else render(true)}
+ else show('launch')}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
