@@ -8,7 +8,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>Trivia Time</title>
-<meta name="claude:search" content="A trivia quiz game with 220 questions in 11 categories, from science, space and history to food, India and words, each answer followed by a fun fact. Pick a mode on the launch screen: Classic, 60-second Blitz, 3-life Survival, untimed Chill, or 2 players taking turns on one phone. Lifelines (50:50, extra time, skip), streak multipliers, stars and best scores. Game-show look with chunky answer tiles on a cobalt stage, drawn category icons and synthesised sound effects.">
+<meta name="claude:search" content="A trivia quiz game with 220 questions in 11 categories, from science, space and history to food, India and words, each answer followed by a fun fact. Tap Start quiz for mixed questions or pick a category, and choose a mode: Classic, 60-second Blitz, 3-life Survival, untimed Chill, or 2 players taking turns on one phone. Lifelines (50:50, extra time, skip), streak multipliers, stars and best scores. Game-show look with chunky answer tiles on a cobalt stage, drawn category icons and synthesised sound effects.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
 <style>
@@ -17,7 +17,7 @@
    PICTURE: the big white question card with its category badge, a draining timer bar and four press-me tiles.
    COLOUR: cobalt stage, white cards, sunflower accent; each category its own bright colour.
    TYPE: Lilita One for titles and numbers, Nunito for questions.
-   LAYOUT: launch is title, mode chips, difficulty, then a grid of category tiles; play is one centred column. */
+   LAYOUT: launch is title, one white panel (mode pills, Start quiz, category icon grid), a stats row; play is one centred column. */
 :root{color-scheme:dark;--bg:#1f3cb4;--bg2:#3a62e6;--ink:#1b1740;--card:#fff;--sun:#ffc233;--good:#22b866;--bad:#ff4d4d;--soft:rgba(255,255,255,.14);--line:rgba(255,255,255,.28)}
 *{box-sizing:border-box;min-width:0}
 html,body{min-height:100%}
@@ -36,35 +36,38 @@ h1,h2,h3,.ds{font-family:"Lilita One",Nunito,sans-serif;font-weight:400;line-hei
 .ib svg{width:26px;height:26px}
 .ib:hover{background:rgba(255,255,255,.24)}
 /* launch */
-.lead{margin:6px 0 18px;color:#dfe6ff;max-width:60ch}
-.lbl{font:900 15px Nunito,sans-serif;color:#cdd8ff;margin:18px 0 8px}
-.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
-.mode{display:flex;gap:10px;align-items:center;text-align:left;padding:10px 12px;border-radius:16px;background:var(--soft);border:2px solid transparent;min-height:64px}
-.mode svg{width:34px;height:34px;flex:none}
-.mode b{display:block;font:400 19px "Lilita One",sans-serif}
-.mode small{display:block;font-size:13.5px;color:#dbe3ff;line-height:1.25}
-.mode[aria-pressed=true]{background:#fff;color:var(--ink);border-color:var(--sun);box-shadow:0 4px 0 var(--sun)}
-.mode[aria-pressed=true] small{color:#4a4775}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.seg{display:inline-flex;background:var(--soft);border-radius:999px;padding:4px;flex-wrap:wrap}
-.seg button{padding:8px 16px;border-radius:999px;font-weight:800;min-height:40px}
-.seg button[aria-pressed=true]{background:var(--sun);color:var(--ink)}
-.names{display:flex;gap:10px;flex-wrap:wrap}
-.names input{background:#fff;color:var(--ink);border:0;border-radius:12px;padding:8px 12px;font-size:16px;font-weight:800;width:150px;min-height:44px}
-.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:4px}
-.cat{position:relative;background:var(--c);color:var(--ink);border-radius:20px;padding:12px 12px 14px;text-align:left;box-shadow:0 6px 0 rgba(0,0,0,.25);transition:transform .12s;display:flex;flex-direction:column;gap:6px;min-height:150px}
-.cat:hover{transform:translateY(-3px)}
-.cat:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.25)}
-.cat .ic{width:56px;height:56px;border-radius:16px;background:rgba(255,255,255,.55);display:grid;place-items:center}
-.cat .ic svg{width:42px;height:42px}
-.cat b{font:400 20px/1.05 "Lilita One",sans-serif}
-.cat small{font-size:13px;font-weight:800;opacity:.8;margin-top:auto}
-.meter{height:6px;border-radius:3px;background:rgba(27,23,64,.15);overflow:hidden}
-.meter i{display:block;height:100%;background:var(--ink)}
-.tally{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:22px 0 30px}
-.tally div{background:var(--soft);border-radius:14px;padding:10px 14px}
-.tally b{display:block;font:400 26px "Lilita One",sans-serif}
-.tally span{font-size:13.5px;color:#dbe3ff}
+.narrow{max-width:680px}
+.lead{margin:2px 0 16px;color:#dfe6ff}
+.panel{background:#fff;color:var(--ink);border-radius:24px;padding:16px;box-shadow:0 8px 0 rgba(0,0,0,.2)}
+.pills{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px}
+.pills::-webkit-scrollbar{display:none}
+.pill{flex:none;display:flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;border:2px solid #e0e4fa;font-weight:900;min-height:44px;color:var(--ink)}
+.pill svg{width:20px;height:20px}
+.pill[aria-pressed=true]{background:var(--bg);border-color:var(--bg);color:#fff}
+.opts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:10px 2px 0}
+.msub{margin:0;font-size:15px;color:#5b5890;font-weight:800}
+.seg{display:inline-flex;background:#eef1ff;border-radius:999px;padding:3px;flex-wrap:wrap}
+.seg button{padding:6px 12px;border-radius:999px;font-weight:800;font-size:15px;min-height:36px;color:var(--ink)}
+.seg button[aria-pressed=true]{background:var(--sun)}
+.names{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.names input{background:#eef1ff;color:var(--ink);border:2px solid #e0e4fa;border-radius:12px;padding:8px 12px;font-size:16px;font-weight:800;flex:1;min-width:120px;min-height:44px}
+.start{width:100%;margin:16px 0 4px;background:var(--sun);color:var(--ink);border-radius:18px;padding:12px 16px;box-shadow:0 6px 0 #d99a00;display:flex;align-items:center;justify-content:center;gap:12px;min-height:68px;text-align:left}
+.start:active{transform:translateY(4px);box-shadow:0 2px 0 #d99a00}
+.start svg{width:40px;height:40px;flex:none}
+.start b{display:block;font:400 28px/1 "Lilita One",sans-serif}
+.start small{display:block;font-size:14px;font-weight:800;color:#5a4400}
+.or{margin:20px 2px 10px;font-weight:900;color:#5b5890;font-size:15px}
+.cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 8px}
+.cat{display:flex;flex-direction:column;align-items:center;gap:6px;padding:2px;color:var(--ink);border-radius:14px}
+.cat .ic{width:100%;max-width:78px;aspect-ratio:1;border-radius:20px;background:var(--c);display:grid;place-items:center;box-shadow:0 4px 0 rgba(27,23,64,.2);transition:transform .12s}
+.cat:hover .ic{transform:translateY(-3px)}
+.cat:active .ic{transform:translateY(3px);box-shadow:0 1px 0 rgba(27,23,64,.2)}
+.cat .ic svg{width:62%;height:62%}
+.cat b{font-weight:800;font-size:13.5px;line-height:1.15;text-align:center}
+.tally{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:16px 0 30px}
+.tally div{background:var(--soft);border-radius:14px;padding:8px 4px;text-align:center}
+.tally b{display:block;font:400 24px "Lilita One",sans-serif}
+.tally span{font-size:13px;color:#dbe3ff}
 /* game */
 .play{max-width:720px;margin:0 auto;padding:0 16px 40px}
 .hud{display:flex;align-items:center;gap:10px;padding:12px 0}
@@ -151,31 +154,31 @@ h1,h2,h3,.ds{font-family:"Lilita One",Nunito,sans-serif;font-weight:400;line-hei
 .confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden}
 .confetti i{position:absolute;top:-20px;width:10px;height:16px;border-radius:2px;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
-@media(max-width:560px){.ans{grid-template-columns:1fr}.a{min-height:58px;font-size:17px}.qcard{padding:18px 16px 22px;min-height:140px}.cats{grid-template-columns:repeat(2,minmax(0,1fr))}.cat{min-height:140px}.facts b{font-size:20px}}
+@media(max-width:560px){.ans{grid-template-columns:1fr}.a{min-height:58px;font-size:17px}.qcard{padding:18px 16px 22px;min-height:140px}.facts b{font-size:20px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div id="launch" class="wrap">
+<div id="launch" class="wrap narrow">
   <header class="top">
     <div class="logo" id="home1" title="Trivia Time"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 8a5 5 0 0 1 5-5h26a5 5 0 0 1 5 5v22a5 5 0 0 1-5 5H22l-9 9v-9h-2a5 5 0 0 1-5-5z" fill="#ffc233"/><path d="M6 8a5 5 0 0 1 5-5h26a5 5 0 0 1 5 5v4H6z" fill="#fff" opacity=".35"/><text x="24" y="29" text-anchor="middle" font-family="Lilita One,sans-serif" font-size="24" fill="#1b1740">?</text></svg><h1>Trivia Time</h1></div>
     <button class="ib snd" aria-label="Mute sound (M)"></button>
   </header>
-  <p class="lead">220 questions across 11 categories, each with a fun fact. Pick a way to play, then tap a category to start.</p>
-  <div class="lbl">Way to play</div>
-  <div class="modes" id="modes"></div>
-  <div class="row" style="margin-top:14px">
-    <div class="seg" id="diffs" role="group" aria-label="Difficulty"></div>
+  <p class="lead">Quick-fire questions, with a fun fact after every answer.</p>
+  <div class="panel">
+    <div class="pills" id="modes" role="group" aria-label="Way to play"></div>
+    <div class="opts"><p class="msub" id="msub"></p><div class="seg" id="diffs" role="group" aria-label="Difficulty"></div></div>
     <div class="names hide" id="names"><input id="n0" maxlength="14" aria-label="Player 1 name"><input id="n1" maxlength="14" aria-label="Player 2 name"></div>
+    <button class="start" id="startq"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#1b1740"/><path d="M19 14l16 10-16 10z" fill="#ffc233"/></svg><span><b>Start quiz</b><small>Mixed questions from every category</small></span></button>
+    <p class="or">Or pick a category</p>
+    <div class="cats" id="cats"></div>
   </div>
-  <div class="lbl">Pick a category</div>
-  <div class="cats" id="cats"></div>
   <div class="tally" id="tally"></div>
 </div>
 
 <div id="game" class="play hide">
   <div class="hud">
-    <button class="ib" id="quit" aria-label="Back to menu (Esc)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="ib" id="quit" aria-label="Home (Esc)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg></button>
     <div class="chip" id="chip"></div>
     <div class="score" id="score">0</div>
     <button class="ib snd" aria-label="Mute sound (M)"></button>
@@ -197,7 +200,7 @@ h1,h2,h3,.ds{font-family:"Lilita One",Nunito,sans-serif;font-weight:400;line-hei
 {
 /* questions: difficulty|question|answer|wrong|wrong|wrong|fun fact */
 const CATS=[
-{id:'gen',name:'General knowledge',c:'#ffc233',q:`
+{id:'gen',name:'General knowledge',short:'General',c:'#ffc233',q:`
 1|How many days are in a leap year?|366|365|364|360|The extra day, 29 February, keeps our calendar in step with Earth's trip around the Sun.
 1|How many colours are traditionally named in a rainbow?|7|6|8|5|Isaac Newton picked seven colours, partly to match the seven notes of a musical scale.
 1|How many sides does a hexagon have?|6|5|7|8|Honeybees build hexagonal cells because the shape holds the most honey for the least wax.
@@ -429,7 +432,7 @@ const CATS=[
 3|What does "ad hoc" mean?|For this purpose only|Before noon|In the beginning|And so on|It's Latin. "And so on" is "et cetera", or etc.
 3|Which languages gave English "shampoo", "jungle" and "pyjamas"?|Hindi and Urdu|Arabic|Malay|Portuguese|"Shampoo" comes from "champo", meaning to press or massage.`}
 ];
-const MIX={id:'mix',name:'Mix it up',c:'#f4f1ff'};
+const MIX={id:'mix',name:'Mixed',c:'#f4f1ff'},RND={id:'rnd',name:'Surprise me',c:'#dfe4fb'};
 const Q={};
 CATS.forEach(c=>{c.qs=c.q.trim().split('\n').map((l,i)=>{const p=l.split('|');const o={id:c.id+i,cat:c.id,d:+p[0],q:p[1],a:p[2],w:[p[3],p[4],p[5]],f:p[6]};Q[o.id]=o;return o.id})});
 const catOf=id=>id==='mix'?MIX:CATS.find(c=>c.id===id);
@@ -500,15 +503,13 @@ function show(id){['launch','game','end'].forEach(s=>$(s).classList.toggle('hide
 
 /* launch screen */
 function renderLaunch(){
- $('modes').innerHTML=Object.entries(MODES).map(([k,m])=>`<button class="mode" data-mode="${k}" aria-pressed="${prefs.mode===k}">${m.ic}<span><b>${m.name}</b><small>${m.sub}</small></span></button>`).join('');
+ $('modes').innerHTML=Object.entries(MODES).map(([k,m])=>`<button class="pill" data-mode="${k}" aria-pressed="${prefs.mode===k}">${m.ic}${m.name}</button>`).join('');
+ $('msub').textContent=MODES[prefs.mode].sub;
  $('diffs').innerHTML=DIFFS.map(([k,l])=>`<button data-diff="${k}" aria-pressed="${prefs.diff===k}">${l}</button>`).join('');
  $('names').classList.toggle('hide',prefs.mode!=='duel');$('n0').value=prefs.names[0];$('n1').value=prefs.names[1];
- $('cats').innerHTML=[...CATS,MIX].map(c=>{const s=c.id==='mix'?{a:stats.answered,c:stats.correct}:(stats.cat[c.id]||{a:0,c:0});const best=stats.best[prefs.mode+'-'+c.id];
-  const pct=s.a?Math.round(s.c/s.a*100):0;
-  const note=best?`Best ${fmt(best)}`:s.a?`${pct}% right`:(c.id==='mix'?'All 220 questions':'20 questions');
-  return `<button class="cat" data-cat="${c.id}" style="--c:${c.c}"><span class="ic">${svg(c.id)}</span><b>${esc(c.name)}</b><small>${note}</small><span class="meter" title="${pct}% answered right"><i style="width:${pct}%"></i></span></button>`}).join('');
+ $('cats').innerHTML=[...CATS,RND].map(c=>`<button class="cat" data-cat="${c.id}" style="--c:${c.c}"><span class="ic">${svg(c.id==='rnd'?'mix':c.id)}</span><b>${esc(c.short||c.name)}</b></button>`).join('');
  const acc=stats.answered?Math.round(stats.correct/stats.answered*100)+'%':'–';
- $('tally').innerHTML=[[stats.games,'games played'],[stats.correct,'right answers'],[acc,'accuracy'],[stats.bestStreak,'best streak']].map(([v,l])=>`<div><b>${typeof v==='number'?fmt(v):v}</b><span>${l}</span></div>`).join('');
+ $('tally').innerHTML=[[stats.games,'Played'],[stats.correct,'Right'],[acc,'Accuracy'],[stats.bestStreak,'Best streak']].map(([v,l])=>`<div><b>${typeof v==='number'?fmt(v):v}</b><span>${l}</span></div>`).join('');
 }
 function savePrefs(){ls.set('triv-prefs',prefs)}
 
@@ -628,9 +629,9 @@ function finish(){
   <div class="facts"><div><b>${G.ok[0]}${G.mode==='blitz'||G.mode==='survival'?'':'/'+total}</b><span>right</span></div><div><b>${total?Math.round(G.ok[0]/total*100):0}%</b><span>accuracy</span></div><div><b>${G.bst}</b><span>best streak</span></div></div>`;
   if(s>=2)setTimeout(confetti,200);
  }
- html+=`<div class="btns"><button class="go" id="again">Play again</button><button class="go alt" id="menu">Change category</button></div></div>`;
+ html+=`<div class="btns"><button class="go" id="again">Play again</button><button class="go alt" id="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="width:22px;height:22px;vertical-align:-3px;margin-right:6px"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>Home</button></div></div>`;
  html+=`<details class="review"><summary>Review the answers (${G.log.length})</summary>${G.log.map(l=>{const q=Q[l.id];return `<div class="rv"><p class="q">${G.mode==='duel'?esc(G.names[l.p])+': ':''}${esc(q.q)}</p><p class="m">${l.ok?`<b class="y">✓ ${esc(q.a)}</b>`:`<b class="n">✗ ${l.pick?esc(l.pick):'No answer'}</b> · answer: <b class="y">${esc(q.a)}</b>`}</p><p class="f">${esc(q.f)}</p></div>`}).join('')}</details>`;
- $('end').innerHTML=`<div class="hud"><button class="ib" id="quit2" aria-label="Back to menu"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="chip" style="--c:${c.c}"><span class="dot">${svg(c.id)}</span><span>${esc(c.name)} · ${m.name}</span></div><button class="ib snd"></button></div>${html}`;
+ $('end').innerHTML=`<div class="hud"><button class="ib" id="quit2" aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg></button><div class="chip" style="--c:${c.c}"><span class="dot">${svg(c.id)}</span><span>${esc(c.name)} · ${m.name}</span></div><button class="ib snd"></button></div>${html}`;
  drawSnd();show('end');(G.mode==='duel'||starsOf()>=2)?S.win():S.over();
 }
 function confetti(){const box=document.createElement('div');box.className='confetti';const cols=['#ffc233','#ff6fae','#2ec4b6','#ff7a59','#fff','#b79cff'];
@@ -643,7 +644,8 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,.logo');i
  if(t.classList.contains('snd'))return toggleSnd();
  if(t.dataset.mode){prefs.mode=t.dataset.mode;savePrefs();S.tap();return renderLaunch()}
  if(t.dataset.diff){prefs.diff=t.dataset.diff;savePrefs();S.tap();return renderLaunch()}
- if(t.dataset.cat)return startGame(t.dataset.cat);
+ if(t.dataset.cat)return startGame(t.dataset.cat==='rnd'?CATS[Math.random()*CATS.length|0].id:t.dataset.cat);
+ if(t.id==='startq')return startGame('mix');
  if(t.dataset.k!=null)return answer(+t.dataset.k);
  if(t.dataset.life)return useLife(t.dataset.life);
  if(t.id==='next')return next();
