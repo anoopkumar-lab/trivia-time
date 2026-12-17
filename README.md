@@ -1,6 +1,6 @@
 # Trivia Time
 
-A game-show trivia quiz with 220 questions, each followed by a fun fact.
+A game-show trivia quiz with 660 questions (60 per category, 20 at each difficulty), each followed by a fun fact.
 
 - **Start quiz** for mixed questions from every category, or pick one of **11 categories:** General knowledge, Science, Space, Geography, History, Animals, Sports, Movies & music, Food & drink, India and Words (or **Surprise me** for a random one)
 - **5 ways to play:** Classic (10 questions, 20 seconds each), Blitz (60 seconds, as many as you can), Survival (3 lives, gets harder, extra life every 10 right), Chill (no clock) and **2 players** taking turns on one phone

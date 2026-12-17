@@ -8,7 +8,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>Trivia Time</title>
-<meta name="claude:search" content="A trivia quiz game with 220 questions in 11 categories, from science, space and history to food, India and words, each answer followed by a fun fact. Tap Start quiz for mixed questions or pick a category, and choose a mode: Classic, 60-second Blitz, 3-life Survival, untimed Chill, or 2 players taking turns on one phone. Lifelines (50:50, extra time, skip), streak multipliers, stars and best scores. Game-show look with chunky answer tiles on a cobalt stage, drawn category icons and synthesised sound effects.">
+<meta name="claude:search" content="A trivia quiz game with 660 questions in 11 categories, from science, space and history to food, India and words, each answer followed by a fun fact. Tap Start quiz for mixed questions or pick a category, and choose a mode: Classic, 60-second Blitz, 3-life Survival, untimed Chill, or 2 players taking turns on one phone. Lifelines (50:50, extra time, skip), streak multipliers, stars and best scores. Game-show look with chunky answer tiles on a cobalt stage, drawn category icons and synthesised sound effects.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
 <style>
@@ -205,8 +205,23 @@ const CATS=[
 1|How many colours are traditionally named in a rainbow?|7|6|8|5|Isaac Newton picked seven colours, partly to match the seven notes of a musical scale.
 1|How many sides does a hexagon have?|6|5|7|8|Honeybees build hexagonal cells because the shape holds the most honey for the least wax.
 1|Which is the largest ocean on Earth?|Pacific|Atlantic|Indian|Arctic|The Pacific covers about a third of Earth's surface, more than all the land put together.
-1|How many minutes are in a day?|1,440|1,240|1,400|2,400|24 hours times 60 minutes gives 1,440 minutes, or 86,400 seconds.
 1|Which shape has exactly three sides?|Triangle|Square|Pentagon|Circle|Triangles don't bend out of shape when pushed, which is why bridges and cranes are full of them.
+1|How many hours are in a day?|24|12|36|48|A day on Jupiter lasts less than 10 hours, the shortest of any planet.
+1|Which is the coldest continent?|Antarctica|Asia|Europe|North America|The lowest temperature ever recorded on Earth, about −89 °C, was measured in Antarctica.
+1|How many months of the year have 31 days?|7|6|5|8|January, March, May, July, August, October and December.
+1|What do you call a baby cat?|Kitten|Puppy|Cub|Foal|Kittens are born with their eyes closed and open them after one to two weeks.
+1|How many continents are there, by the most common count?|7|5|6|8|Asia, Africa, North America, South America, Antarctica, Europe and Australia.
+1|What is frozen water called?|Ice|Steam|Dew|Fog|Water expands by about 9% when it freezes, which is why ice floats.
+1|How many wheels does a tricycle have?|3|2|4|1|The prefix "tri-" means three, as in triangle and triathlon.
+1|In which direction does the Sun rise?|East|West|North|South|It rises exactly due east only on the two equinoxes, in March and September.
+1|How many days are in a week?|7|5|6|10|The seven-day week goes back thousands of years to ancient Babylon.
+1|Which instrument has black and white keys?|Piano|Violin|Flute|Drum|Its full name, pianoforte, means "soft-loud" in Italian.
+1|How many sides does a square have?|4|3|5|6|Every square is a rectangle, but not every rectangle is a square.
+1|What colour do you get by mixing red and white paint?|Pink|Orange|Purple|Grey|Adding white to any colour makes a lighter version called a tint.
+1|Which month comes after June?|July|August|May|September|July is named after Julius Caesar.
+1|How many zeros are in one thousand?|3|2|4|6|A million has six zeros, and a billion has nine.
+1|What is 10 times 10?|100|1,000|110|20|A hundred years is called a century.
+2|How many minutes are in a day?|1,440|1,240|1,400|2,400|24 hours times 60 minutes gives 1,440 minutes, or 86,400 seconds.
 2|What is the hardest natural substance?|Diamond|Quartz|Granite|Iron|Diamond is pure carbon, the same element as pencil graphite, just arranged in a far stronger crystal.
 2|In which country did the ancient Olympic Games begin?|Greece|Italy|Egypt|Turkey|The ancient Games were held at Olympia, with records going back to 776 BC.
 2|What does the "www" in a web address stand for?|World Wide Web|World Web Wide|Wide World Web|Web World Wide|Tim Berners-Lee invented the World Wide Web in 1989 while working at CERN.
@@ -215,12 +230,37 @@ const CATS=[
 2|Which famous painting hangs behind bulletproof glass in the Louvre?|Mona Lisa|The Starry Night|The Scream|Girl with a Pearl Earring|The Mona Lisa was stolen in 1911 and missing for two years, which made it even more famous.
 2|How many keys are on a standard piano?|88|76|96|64|There are 52 white keys and 36 black keys.
 2|Which blood type is known as the universal donor?|O negative|AB positive|A positive|B negative|O negative red cells can be given to almost anyone in an emergency.
+2|What colour is a plane's "black box" flight recorder?|Orange|Black|Yellow|Red|It is painted bright orange so searchers can spot it after a crash.
+2|What number does the Roman numeral M stand for?|1,000|500|100|50|The Romans had no symbol for zero at all.
+2|What is the smallest country in the world by area?|Vatican City|Monaco|San Marino|Liechtenstein|Vatican City covers about 0.44 square kilometres, smaller than many city parks.
+2|What is the currency of Japan?|Yen|Yuan|Won|Ringgit|The yuan is China's currency and the won is South Korea's.
+2|How many sides does a dodecagon have?|12|10|11|20|"Dodeca" is Greek for twelve.
+2|In which city is the Statue of Liberty?|New York|Washington, D.C.|Boston|Philadelphia|It was a gift from France, dedicated in 1886.
+2|What is the square root of 144?|12|14|11|16|144 is also called a gross: a dozen dozens.
+2|Big Ben is the nickname of a bell in which city?|London|Paris|Edinburgh|Dublin|The tower that holds it was renamed the Elizabeth Tower in 2012.
+2|How many years are in a millennium?|1,000|100|10,000|500|Strictly, the third millennium began in 2001, not 2000.
+2|Which colour is not one of the Olympic rings?|Purple|Green|Black|Yellow|The rings are blue, yellow, black, green and red on a white background.
+2|What is the main language spoken in Brazil?|Portuguese|Spanish|Brazilian|French|Brazil has far more Portuguese speakers than Portugal itself.
 3|Which is the only letter that doesn't appear in any US state name?|Q|Z|X|J|Every other letter turns up somewhere: Z in Arizona, X in Texas, J in New Jersey.
 3|How many squares of all sizes are on a chessboard?|204|64|100|128|There are 64 small squares, but counting every size from 1x1 up to 8x8 gives 204.
-3|What is the smallest country in the world by area?|Vatican City|Monaco|San Marino|Liechtenstein|Vatican City covers about 0.44 square kilometres, smaller than many city parks.
-3|What colour is a plane's "black box" flight recorder?|Orange|Black|Yellow|Red|It is painted bright orange so searchers can spot it after a crash.
-3|What number does the Roman numeral M stand for?|1,000|500|100|50|The Romans had no symbol for zero at all.
-3|Which country has the most time zones, counting its overseas territories?|France|Russia|USA|China|With territories scattered across the globe, France spans 12 time zones.`},
+3|Which country has the most time zones, counting its overseas territories?|France|Russia|USA|China|With territories scattered across the globe, France spans 12 time zones.
+3|Which is the only country whose national flag is not a rectangle or square?|Nepal|Bhutan|Switzerland|Vatican City|Nepal's flag is two stacked triangular pennants.
+3|What is the smallest number that can be written as the sum of two cubes in two different ways?|1729|1001|1089|1331|1729 = 1³ + 12³ = 9³ + 10³. It's called the Hardy–Ramanujan number.
+3|In what year was the first network email sent?|1971|1965|1983|1990|Ray Tomlinson sent it, and chose the @ sign to separate the user from the computer.
+3|Which company released the arcade game Pong in 1972?|Atari|Nintendo|Sega|Magnavox|Its first test machine stopped working because the coin box was overflowing.
+3|What does the "D" in D-Day stand for?|Day|Deliverance|Doom|Destiny|Military planners used "D-Day" for the start date of any operation.
+3|How many dots are there on a pair of standard dice?|42|36|21|48|Each die has 21, and opposite faces always add up to 7.
+3|Which number, written in English, has its letters in alphabetical order?|Forty|Eight|Six|Billion|F, O, R, T, Y: each letter comes later in the alphabet than the one before.
+3|Which is the world's most visited art museum?|The Louvre|The Metropolitan Museum of Art|The British Museum|The Vatican Museums|The Louvre welcomes close to 9 million visitors in a typical year.
+3|How many is a "baker's dozen"?|13|12|14|11|Bakers once added an extra loaf to avoid being fined for selling underweight bread.
+3|How many official time zones does China use?|1|5|3|4|Although China is about 5,000 km wide, the whole country runs on Beijing time.
+3|What word is spoken over voice radio as an emergency distress call?|Mayday|Pan-pan|Securité|Help|It comes from the French "m'aider", meaning "help me". Pan-pan is for urgent but less serious calls.
+3|Which country was the first to use paper money?|China|Italy|Persia|Greece|The Chinese used paper money about a thousand years ago, under the Song dynasty.
+3|What is the fear of the number 13 called?|Triskaidekaphobia|Hexakosioihexekontahexaphobia|Arachibutyrophobia|Nomophobia|The long one is fear of 666; arachibutyrophobia is fear of peanut butter sticking to the roof of your mouth.
+3|Which country has the most islands?|Sweden|Indonesia|Philippines|Canada|Sweden has about 267,000 islands, though only around 1,000 have people living on them.
+3|Which of these is a "perfect number", equal to the sum of its other divisors?|28|24|36|30|1 + 2 + 4 + 7 + 14 = 28. The smallest perfect number is 6.
+3|In Morse code, how is the letter S sent?|Three dots|Three dashes|Dot dash|One dot|SOS is dot-dot-dot, dash-dash-dash, dot-dot-dot, chosen because it's easy to send and recognise.
+3|What was Mark Twain's real name?|Samuel Clemens|Eric Blair|Charles Dodgson|Mary Ann Evans|Eric Blair was George Orwell, Charles Dodgson was Lewis Carroll and Mary Ann Evans was George Eliot.`},
 {id:'sci',name:'Science',c:'#2ec4b6',q:`
 1|What gas do plants take in from the air to make food?|Carbon dioxide|Oxygen|Nitrogen|Helium|Plants turn carbon dioxide and water into sugar using sunlight, and give off oxygen.
 1|What is H₂O better known as?|Water|Salt|Hydrogen peroxide|Air|Each water molecule is two hydrogen atoms stuck to one oxygen atom.
@@ -228,6 +268,20 @@ const CATS=[
 1|Which organ pumps blood around the body?|Heart|Lungs|Liver|Brain|An adult heart beats around 100,000 times a day.
 1|At what temperature does water boil at sea level?|100 °C|90 °C|120 °C|80 °C|High on a mountain water boils at a lower temperature, so food takes longer to cook.
 1|What is the largest organ of the human body?|Skin|Liver|Brain|Lungs|Your skin makes up roughly a sixth of your body weight.
+1|Which sense do you use your nose for?|Smell|Taste|Touch|Hearing|Much of what we think of as taste is really smell.
+1|What do we call water falling from clouds?|Rain|Dew|Fog|Steam|Falling raindrops are shaped more like hamburger buns than teardrops.
+1|Which of these is pulled by a magnet?|Iron|Wood|Plastic|Glass|Earth itself acts like a giant magnet, which is why compass needles point north.
+1|Which gas do we need to breathe in to stay alive?|Oxygen|Carbon dioxide|Helium|Hydrogen|Your brain uses about a fifth of the oxygen you breathe.
+1|At what temperature does water freeze, in Celsius?|0 °C|10 °C|−10 °C|32 °C|32 is the freezing point in Fahrenheit.
+1|Which part of a plant soaks up water from the soil?|Roots|Leaves|Petals|Flowers|Some trees' roots spread out wider than the tree is tall.
+1|What do we call an animal that eats only plants?|Herbivore|Carnivore|Omnivore|Insectivore|Humans are omnivores: we eat both plants and meat.
+1|What does a thermometer measure?|Temperature|Weight|Speed|Time|Galileo built an early version, called a thermoscope, around 1593.
+1|How many teeth does an adult usually have?|32|28|24|36|That includes four wisdom teeth, which many people never get.
+1|Which organs do we use to breathe?|Lungs|Heart|Stomach|Kidneys|Your left lung is a little smaller than the right, to make room for your heart.
+1|What makes a rainbow?|Sunlight passing through raindrops|Moonlight on clouds|Wind blowing dust|Reflections from the sea|Each raindrop splits white light into colours, like a tiny prism.
+1|What is the gas that makes the bubbles in fizzy drinks?|Carbon dioxide|Oxygen|Helium|Nitrogen|It's dissolved under pressure, which is why a bottle fizzes when you open it.
+1|Which of these makes its own light?|The Sun|The Moon|A mirror|A cloud|The Moon only reflects sunlight; it makes no light of its own.
+1|What force slows things down when two surfaces rub together?|Friction|Gravity|Magnetism|Lift|Without friction you couldn't walk; your feet would just slide.
 2|What is the chemical symbol for gold?|Au|Ag|Gd|Go|Au comes from the Latin "aurum". Ag, from "argentum", is silver.
 2|How many bones are in the adult human body?|206|186|226|300|Babies are born with around 300 bones; many fuse together as they grow.
 2|Which part of a cell is often called its powerhouse?|Mitochondria|Nucleus|Ribosome|Vacuole|Mitochondria carry a little DNA of their own, passed down only from your mother.
@@ -235,13 +289,39 @@ const CATS=[
 2|Roughly how fast does light travel?|300,000 km per second|30,000 km per second|3,000 km per second|3 million km per second|At that speed light could circle Earth about seven and a half times in one second.
 2|Which metal is liquid at room temperature?|Mercury|Lead|Aluminium|Tin|Gallium is close behind: it melts at about 30 °C, so it can melt in your hand.
 2|What does a Geiger counter detect?|Radiation|Earthquakes|Air pressure|Magnetism|Each click is one particle of radiation passing through its tube.
-3|What is the pH of pure water?|7|0|14|5|Below 7 is acidic and above 7 is alkaline. Lemon juice is about 2.
-3|Which scientist set out the three laws of motion?|Isaac Newton|Albert Einstein|Galileo Galilei|Niels Bohr|Newton published them in 1687 in his book Principia.
-3|Which element has the symbol Fe?|Iron|Fluorine|Fermium|Lead|Fe comes from the Latin "ferrum". Iron in your blood carries oxygen around your body.
+2|What is the pH of pure water?|7|0|14|5|Below 7 is acidic and above 7 is alkaline. Lemon juice is about 2.
+2|Which scientist set out the three laws of motion?|Isaac Newton|Albert Einstein|Galileo Galilei|Niels Bohr|Newton published them in 1687 in his book Principia.
+2|Which element has the symbol Fe?|Iron|Fluorine|Fermium|Lead|Fe comes from the Latin "ferrum". Iron in your blood carries oxygen around your body.
+2|What is the hardest substance in the human body?|Tooth enamel|Bone|Fingernail|Hair|Enamel can't grow back, which is why looking after your teeth matters.
+2|A see-saw is an example of which simple machine?|Lever|Pulley|Wheel and axle|Screw|Archimedes said that with a long enough lever he could move the Earth.
+2|Which vitamin does your skin make in sunlight?|Vitamin D|Vitamin C|Vitamin A|Vitamin B12|Vitamin D helps your body absorb calcium for strong bones.
+2|What is the chemical symbol for sodium?|Na|So|Sd|S|Na comes from the Latin "natrium". S is sulphur.
+2|What kind of energy is stored in a stretched rubber band?|Elastic potential energy|Kinetic energy|Nuclear energy|Chemical energy|It turns into kinetic energy, the energy of movement, as soon as you let go.
+2|Which blood cells fight infection?|White blood cells|Red blood cells|Platelets|Nerve cells|Red cells carry oxygen, and platelets help blood clot.
+2|What is the longest bone in the human body?|Femur|Tibia|Humerus|Pelvis|The femur, or thigh bone, is about a quarter of your height.
+2|What is the study of earthquakes called?|Seismology|Meteorology|Volcanology|Ecology|Earth has about half a million detectable earthquakes a year, but only around 100 cause damage.
+2|How many elements are on the periodic table today?|118|108|92|150|The last four, including oganesson, were officially named in 2016.
+2|At what temperature does water boil in Fahrenheit?|212 °F|100 °F|180 °F|32 °F|Daniel Fahrenheit based his scale's zero on a freezing mix of ice, water and salt.
 3|How many chromosomes are in most human cells?|46|23|48|44|They come in 23 pairs, one of each pair from each parent.
 3|What is absolute zero in degrees Celsius?|−273.15 °C|−100 °C|−459.67 °C|−212 °C|Nothing can be colder. −459.67 is the same temperature in Fahrenheit.
 3|Which bone is the only one not joined to any other bone?|Hyoid|Kneecap|Stirrup|Tailbone|The U-shaped hyoid in your throat anchors your tongue.
-3|What holds the two strands of DNA together?|Hydrogen bonds|Ionic bonds|Metallic bonds|Peptide bonds|Hydrogen bonds are weak, which lets the strands unzip when DNA is copied.`},
+3|What holds the two strands of DNA together?|Hydrogen bonds|Ionic bonds|Metallic bonds|Peptide bonds|Hydrogen bonds are weak, which lets the strands unzip when DNA is copied.
+3|What is the most abundant element in the universe?|Hydrogen|Helium|Oxygen|Carbon|About three quarters of all ordinary matter is hydrogen.
+3|What is the SI unit of electrical resistance?|Ohm|Volt|Ampere|Watt|Georg Ohm showed that current equals voltage divided by resistance.
+3|Which particle, linked to how things get mass, was found at CERN in 2012?|Higgs boson|Graviton|Neutrino|Muon|Peter Higgs predicted it in 1964 and shared the 2013 Nobel Prize in Physics.
+3|Who came up with the theory of natural selection at the same time as Darwin?|Alfred Russel Wallace|Gregor Mendel|Thomas Huxley|Charles Lyell|Their ideas were presented together at a meeting in London in 1858.
+3|What is Avogadro's number, roughly?|6.02 × 10²³|3.00 × 10⁸|9.81 × 10²|1.60 × 10⁻¹⁹|It's the number of particles in one mole of a substance.
+3|Which organ makes insulin?|Pancreas|Liver|Kidney|Gallbladder|Insulin was first used to treat a person with diabetes in 1922, in Toronto.
+3|Rubies and sapphires are both forms of which mineral?|Corundum|Topaz|Quartz|Beryl|Corundum is the second-hardest natural mineral after diamond. Emeralds are a form of beryl.
+3|Which metal has the highest melting point?|Tungsten|Iron|Titanium|Platinum|Tungsten melts at about 3,400 °C, which is why it was used for light bulb filaments.
+3|Lack of which vitamin causes scurvy?|Vitamin C|Vitamin D|Vitamin B1|Vitamin K|Sailors on long voyages got scurvy until lemons and limes were added to their rations.
+3|What does DNA stand for?|Deoxyribonucleic acid|Dinitrogen acid|Deoxyribose nitrate|Dynamic nucleic acid|Stretched out, the DNA in one of your cells would be about 2 metres long.
+3|Who discovered penicillin in 1928?|Alexander Fleming|Louis Pasteur|Joseph Lister|Edward Jenner|He noticed that mould had killed bacteria on a dish he'd left out while on holiday.
+3|What is the half-life of carbon-14, roughly?|5,730 years|1,200 years|50,000 years|570 years|It lets scientists date things that were once alive, up to about 50,000 years old.
+3|Which part of the brain mainly controls balance and coordination?|Cerebellum|Cerebrum|Medulla|Hypothalamus|"Cerebellum" means "little brain" in Latin.
+3|Roughly how fast does sound travel through air at room temperature?|343 m/s|34 m/s|1,500 m/s|3,000 m/s|Sound travels about four times faster in water, at roughly 1,500 m/s.
+3|Which colour of visible light carries the most energy?|Violet|Red|Green|Yellow|Just beyond violet is ultraviolet, which can burn your skin.
+3|What is the chemical formula of table salt?|NaCl|KCl|NaOH|CaCl₂|Each crystal of salt is a tiny cube of sodium and chlorine atoms.`},
 {id:'spc',name:'Space',c:'#b79cff',q:`
 1|Which planet is known as the Red Planet?|Mars|Jupiter|Venus|Mercury|Mars looks red because its dust is full of iron oxide, which is rust.
 1|What is the closest star to Earth?|The Sun|Proxima Centauri|Sirius|Polaris|The next nearest, Proxima Centauri, is about 4.2 light-years away.
@@ -249,20 +329,60 @@ const CATS=[
 1|Who was the first person to walk on the Moon?|Neil Armstrong|Buzz Aldrin|Yuri Gagarin|Michael Collins|Armstrong stepped onto the Moon in July 1969, with Buzz Aldrin close behind.
 1|How many planets are in our solar system?|8|9|7|10|Pluto was reclassified as a dwarf planet in 2006.
 1|What do we call a scientist who studies stars and planets?|Astronomer|Astrologer|Geologist|Meteorologist|Meteorologists study the weather, not meteors.
-2|Which planet is famous for its bright rings?|Saturn|Uranus|Neptune|Mars|All four giant planets have rings, but Saturn's are by far the brightest, made mostly of ice.
+1|Which planet is famous for its bright rings?|Saturn|Uranus|Neptune|Mars|All four giant planets have rings, but Saturn's are by far the brightest.
+1|What is it called when the whole face of the Moon is lit up?|Full moon|New moon|Half moon|Crescent moon|The Moon always shows us the same side.
+1|Which planet do we live on?|Earth|Mars|Venus|Neptune|Earth is the only planet not named after a god.
+1|What is the Sun?|A star|A planet|A moon|A comet|The Sun holds about 99.8% of all the mass in the solar system.
+1|What do astronauts wear to survive outside their spacecraft?|A spacesuit|A wetsuit|A raincoat|A tracksuit|A spacewalk suit is like a small spacecraft, with its own air, power and cooling.
+1|Which object in the night sky seems to change shape through the month?|The Moon|The Sun|Mars|The North Star|It takes about 29.5 days to go through all its phases.
+1|What is a shooting star really?|A meteor|A falling star|A comet|A satellite|Most are specks of dust no bigger than a grain of sand, burning up in the air.
+1|How many moons does Earth have?|1|2|0|3|The Moon is slowly drifting away from us, by about 3.8 cm a year.
+1|Which planet is closest to the Sun?|Mercury|Venus|Earth|Mars|Even so, Mercury isn't the hottest planet; Venus is.
+1|What do we use to launch astronauts into space?|A rocket|A submarine|An airship|A glider|Robert Goddard launched the first liquid-fuelled rocket in 1926.
+1|What shape is the Earth, roughly?|A sphere|A cube|A flat disc|A cone|It bulges slightly at the equator because it spins.
+1|What are most of the twinkling points of light in the night sky?|Stars|Clouds|Birds|Satellites|On a dark, clear night you can see about 2,500 stars at once with your eyes alone.
+1|What do we call a group of stars that forms a pattern in the sky?|Constellation|Galaxy|Orbit|Comet|Astronomers recognise 88 official constellations.
+1|What do we call the rocky objects orbiting the Sun, mostly between Mars and Jupiter?|Asteroids|Comets|Moons|Stars|The largest, Ceres, is now classed as a dwarf planet.
 2|Who was the first human in space?|Yuri Gagarin|Neil Armstrong|Alan Shepard|John Glenn|Gagarin orbited Earth once on 12 April 1961, in a flight of about 108 minutes.
 2|What is the hottest planet in our solar system?|Venus|Mercury|Mars|Jupiter|Venus is farther from the Sun than Mercury, but its thick air traps heat at around 465 °C.
 2|How long does sunlight take to reach Earth?|About 8 minutes|About 8 seconds|About 8 hours|About 1 second|So you always see the Sun as it was about eight minutes ago.
 2|What is the name of our galaxy?|The Milky Way|Andromeda|Triangulum|Sombrero|The Milky Way holds somewhere between 100 and 400 billion stars.
 2|Which planet spins on its side?|Uranus|Neptune|Saturn|Mars|Uranus is tilted about 98 degrees, probably knocked over by a giant collision long ago.
-2|What is a shooting star really?|A meteor|A falling star|A comet|A satellite|Most are specks of dust no bigger than a grain of sand, burning up in the air.
+2|What does a light-year measure?|Distance|Time|Brightness|Speed|One light-year is about 9.46 trillion kilometres.
+2|Which planet has a giant storm called the Great Red Spot?|Jupiter|Saturn|Mars|Neptune|The storm is wider than Earth and has been watched for more than 150 years.
+2|Which moon has thick air and lakes of liquid methane?|Titan|Europa|Ganymede|Io|Titan, Saturn's largest moon, has rain, rivers and seas, but of methane instead of water.
+2|What is the edge of a black hole, past which nothing escapes, called?|Event horizon|Singularity|Accretion disc|Photon ring|Once anything crosses it, not even light can climb back out.
+2|Which planet has the most known moons?|Saturn|Jupiter|Uranus|Neptune|Saturn has well over 200 known moons, more than any other planet.
+2|Which mission first landed people on the Moon?|Apollo 11|Apollo 13|Gemini 4|Vostok 1|Its lunar module was called Eagle.
+2|What is the nearest large spiral galaxy to the Milky Way?|Andromeda|Triangulum|Whirlpool|Sombrero|It's about 2.5 million light-years away and heading towards us.
+2|Which planet spins the opposite way to most of the others?|Venus|Mars|Jupiter|Saturn|On Venus the Sun rises in the west and sets in the east.
+2|Who was the first woman in space?|Valentina Tereshkova|Sally Ride|Kalpana Chawla|Mae Jemison|She flew on Vostok 6 in 1963.
+2|Roughly how fast does the International Space Station travel?|28,000 km/h|2,800 km/h|280 km/h|280,000 km/h|Astronauts on board see about 16 sunrises every day.
+2|Which planet is often called the "Morning Star"?|Venus|Mars|Mercury|Jupiter|It's the brightest planet in our sky, thanks to its highly reflective clouds.
+2|What are Saturn's rings mostly made of?|Ice|Gas|Lava|Sand|Some ring pieces are as small as dust, others as big as houses.
+2|About how long does the Moon take to orbit Earth?|27 days|7 days|365 days|90 days|It spins once in the same time, which is why we always see the same side.
+2|Which dwarf planet used to be counted as the ninth planet?|Pluto|Ceres|Eris|Haumea|In 2015 the New Horizons probe found a huge heart-shaped plain of ice on it.
+2|Which is the smallest planet in our solar system?|Mercury|Mars|Venus|Earth|Mercury is only a little bigger than our Moon.
 3|What is the tallest volcano in the solar system?|Olympus Mons|Mauna Kea|Mount Etna|Maxwell Montes|Olympus Mons on Mars is about 22 km high, two and a half times Mount Everest.
-3|Which moon has thick air and lakes of liquid methane?|Titan|Europa|Ganymede|Io|Titan, Saturn's largest moon, has rain, rivers and seas, but of methane instead of water.
 3|Roughly how old is the universe?|13.8 billion years|4.5 billion years|100 billion years|1 billion years|4.5 billion years is the age of Earth and the Sun.
-3|What is the edge of a black hole, past which nothing escapes, called?|Event horizon|Singularity|Accretion disc|Photon ring|Once anything crosses it, not even light can climb back out.
 3|Which space telescope launched on Christmas Day 2021?|James Webb|Hubble|Kepler|Spitzer|Webb sits about 1.5 million km from Earth and sees mostly infrared light.
-3|How many Earth days does Mercury take to orbit the Sun?|88|365|225|59|A day on Mercury, sunrise to sunrise, lasts 176 Earth days, longer than its year.
-3|What does a light-year measure?|Distance|Time|Brightness|Speed|One light-year is about 9.46 trillion kilometres.`},
+3|How many Earth days does Mercury take to orbit the Sun?|88|365|225|59|225 days is a year on Venus.
+3|Which planet has the fastest winds in the solar system?|Neptune|Jupiter|Saturn|Uranus|They reach about 2,000 km/h, even though Neptune is so far from the Sun.
+3|What is the boundary where the Sun's solar wind meets interstellar space called?|Heliopause|Kuiper Belt|Oort Cloud|Magnetopause|Voyager 1 crossed it in 2012, becoming the first spacecraft in interstellar space.
+3|Which moon is the most volcanically active place in the solar system?|Io|Europa|Ganymede|Callisto|Jupiter's gravity squeezes Io and heats its insides.
+3|What is the largest moon in the solar system?|Ganymede|Titan|Callisto|Triton|Ganymede, a moon of Jupiter, is bigger than the planet Mercury.
+3|What will the Sun finally become at the end of its life?|A white dwarf|A black hole|A neutron star|A supernova|First it will swell into a red giant, in about 5 billion years.
+3|What is the point in the Moon's orbit closest to Earth called?|Perigee|Apogee|Perihelion|Aphelion|A full moon near perigee is often called a "supermoon".
+3|Which spacecraft is the farthest human-made object from Earth?|Voyager 1|Voyager 2|Pioneer 10|New Horizons|Launched in 1977, it is now more than 24 billion km away.
+3|What is the name of Mars's larger moon?|Phobos|Deimos|Charon|Triton|Phobos is slowly spiralling inwards and may break apart in about 50 million years.
+3|Which comet returns about every 76 years?|Halley's Comet|Hale-Bopp|Comet Encke|Shoemaker-Levy 9|It was last seen in 1986 and is due back in 2061.
+3|Long-period comets are thought to come from which distant region?|Oort Cloud|Kuiper Belt|Asteroid belt|Van Allen belts|The Oort Cloud is a vast, distant shell of icy bodies surrounding the solar system.
+3|What is the brightest star in the night sky?|Sirius|Polaris|Betelgeuse|Vega|Sirius is about 8.6 light-years away. Polaris, the North Star, is not especially bright.
+3|Who made the first ever spacewalk, in 1965?|Alexei Leonov|Yuri Gagarin|Ed White|Neil Armstrong|His suit ballooned so much in space that he struggled to get back inside.
+3|How many people have walked on the Moon?|12|6|24|2|All twelve flew on Apollo missions between 1969 and 1972.
+3|In which region beyond Neptune does Pluto orbit?|Kuiper Belt|Oort Cloud|Asteroid belt|Heliosheath|Thousands of icy objects have been found there since 1992.
+3|Which planet has a large moon, Triton, that orbits backwards?|Neptune|Uranus|Saturn|Jupiter|Triton was probably captured from the Kuiper Belt.
+3|What was the name of the first animal to orbit Earth, in 1957?|Laika|Belka|Strelka|Ham|Belka and Strelka orbited and came home safely in 1960. Ham was a chimpanzee.`},
 {id:'geo',name:'Geography',c:'#6cc7ff',q:`
 1|What is the capital of France?|Paris|Lyon|Marseille|Nice|The Eiffel Tower was only meant to stand for 20 years when it was built in 1889.
 1|Which is the largest continent?|Asia|Africa|North America|Europe|Asia is home to about 60% of the world's people.
@@ -270,62 +390,182 @@ const CATS=[
 1|Which country is shaped like a boot?|Italy|Spain|Greece|Portugal|The island of Sicily is the "ball" the boot looks ready to kick.
 1|What is the capital of Japan?|Tokyo|Kyoto|Osaka|Hiroshima|Kyoto was the capital for over a thousand years before Tokyo took over in 1869.
 1|Which is the smallest continent?|Australia|Europe|Antarctica|South America|It is the only continent that is also a single country.
+1|What is the capital of the United Kingdom?|London|Manchester|Edinburgh|Liverpool|London's Underground, opened in 1863, is the oldest underground railway in the world.
+1|In which country are the famous pyramids of Giza?|Egypt|Mexico|Peru|Sudan|Sudan actually has more pyramids than Egypt, though smaller ones.
+1|What is the capital of the USA?|Washington, D.C.|New York|Los Angeles|Chicago|D.C. stands for District of Columbia.
+1|Which is the largest country by area?|Russia|Canada|China|USA|Russia stretches across 11 time zones.
+1|Which ocean lies between Africa and Australia?|Indian Ocean|Atlantic Ocean|Pacific Ocean|Arctic Ocean|It's the warmest of the world's oceans.
+1|What is the capital of Spain?|Madrid|Barcelona|Seville|Valencia|Madrid sits almost exactly in the middle of Spain.
+1|Which country has a maple leaf on its flag?|Canada|USA|Sweden|Japan|Canada produces most of the world's maple syrup.
+1|What is the capital of Germany?|Berlin|Munich|Frankfurt|Hamburg|Berlin has more bridges than Venice.
+1|What is the longest river in South America?|Amazon|Paraná|Orinoco|Rio Grande|The Amazon carries more water than any other river on Earth.
+1|Which country is famous for tulips and windmills?|Netherlands|Belgium|Denmark|Switzerland|About a quarter of the Netherlands lies below sea level.
+1|What is the capital of China?|Beijing|Shanghai|Hong Kong|Guangzhou|Beijing's Forbidden City has around 980 buildings.
+1|On which continent is Egypt?|Africa|Asia|Europe|South America|Egypt's Sinai Peninsula is actually in Asia.
+1|What is the tallest mountain in the world?|Mount Everest|K2|Kilimanjaro|Mont Blanc|Its peak is 8,849 metres above sea level, and still rising by a few millimetres a year.
+1|What is the capital of Russia?|Moscow|St Petersburg|Kyiv|Minsk|Moscow's metro stations are famous for their chandeliers and marble.
 2|What is the largest hot desert in the world?|Sahara|Gobi|Kalahari|Thar|The largest desert of all is Antarctica, because a desert is about how little rain falls.
 2|What is the capital of Australia?|Canberra|Sydney|Melbourne|Perth|Canberra was built as a compromise because Sydney and Melbourne both wanted to be capital.
-2|Mount Everest sits on the border of Nepal and which country?|China|India|Bhutan|Pakistan|Everest is 8,849 metres tall and still rising by a few millimetres a year.
+2|Mount Everest sits on the border of Nepal and which other country?|China|India|Bhutan|Pakistan|Climbers usually go up from Nepal in the south or from Tibet in the north.
 2|Which country is said to hold about 60% of the world's lakes?|Canada|Russia|USA|Finland|Glaciers scraped out millions of hollows across Canada that filled with water.
 2|Which river flows through London?|Thames|Seine|Danube|Severn|The Thames is tidal through London, rising and falling twice a day.
 2|Which country has the most people?|India|China|USA|Indonesia|India passed China in 2023, according to United Nations estimates.
 2|The Strait of Gibraltar separates Europe from which continent?|Africa|Asia|South America|North America|At its narrowest it is only about 14 km wide.
 2|What is the capital of Canada?|Ottawa|Toronto|Vancouver|Montreal|Queen Victoria chose Ottawa in 1857, partly because it sat between English and French Canada.
-3|What is the deepest known point in the ocean?|Challenger Deep|Tonga Trench|Java Trench|Puerto Rico Trench|It lies in the Mariana Trench, nearly 11 km down.
+2|What is the deepest known point in the ocean?|Challenger Deep|Tonga Trench|Java Trench|Puerto Rico Trench|It lies in the Mariana Trench, nearly 11 km down.
+2|What is the capital of New Zealand?|Wellington|Auckland|Christchurch|Queenstown|Wellington is the southernmost capital city of any country.
+2|What is the capital of Brazil?|Brasília|Rio de Janeiro|São Paulo|Salvador|Brasília was built from scratch and became the capital in 1960.
+2|Which African country has the most people?|Nigeria|Egypt|Ethiopia|South Africa|Nigeria has more than 200 million people.
+2|What is the capital of Turkey?|Ankara|Istanbul|Izmir|Antalya|Istanbul is the biggest city, but Ankara became the capital in 1923.
+2|Which mountain range is often used as the border between Europe and Asia?|Ural Mountains|Alps|Himalayas|Carpathians|The Urals are among the oldest mountains on Earth, worn down over hundreds of millions of years.
+2|Which US state is the largest by area?|Alaska|Texas|California|Montana|Alaska is more than twice the size of Texas.
+2|What is the capital of Egypt?|Cairo|Alexandria|Giza|Luxor|Greater Cairo is the largest city in the Arab world.
+2|Which river flows through Paris?|Seine|Loire|Rhône|Rhine|Paris has 37 bridges across the Seine.
+2|What is the largest island in the world?|Greenland|Australia|Borneo|Madagascar|Australia counts as a continent, so Greenland takes the title.
+2|What is the capital of Argentina?|Buenos Aires|Santiago|Lima|Montevideo|Its name means "good airs".
+2|In which country is the Great Barrier Reef?|Australia|Indonesia|Philippines|Fiji|It's the largest living structure on Earth.
 3|Which country has the longest coastline?|Canada|Australia|Russia|Indonesia|Canada's coastline runs for more than 200,000 km, thanks to its thousands of islands.
 3|What is the highest waterfall in the world?|Angel Falls|Niagara Falls|Victoria Falls|Iguazu Falls|Angel Falls in Venezuela drops 979 metres.
 3|Lake Baikal, the deepest lake on Earth, is in which country?|Russia|Mongolia|Kazakhstan|China|Baikal holds about a fifth of all the unfrozen fresh water on the planet.
-3|Which two countries share the longest border?|Canada and USA|Russia and China|Argentina and Chile|India and Bangladesh|It runs for about 8,900 km, including the stretch along Alaska.
-3|What is the capital of New Zealand?|Wellington|Auckland|Christchurch|Queenstown|Wellington is the southernmost capital city of any country.`},
+3|Which two countries share the longest border?|Canada and USA|Russia and China|Argentina and Chile|Russia and Kazakhstan|It runs for about 8,900 km, including the stretch along Alaska.
+3|What is the capital of Kazakhstan?|Astana|Almaty|Tashkent|Bishkek|It was renamed Nur-Sultan in 2019, then changed back to Astana in 2022.
+3|Which country borders 14 other countries, tied with Russia for the most?|China|Brazil|Germany|India|Brazil borders 10, every South American country except Chile and Ecuador.
+3|What is the driest non-polar desert on Earth?|Atacama|Sahara|Namib|Gobi|Some weather stations in the Atacama, in Chile, have never recorded rain.
+3|What is the only sea with no coastline?|Sargasso Sea|Dead Sea|Caspian Sea|Coral Sea|It's bounded by ocean currents and named after its floating sargassum seaweed.
+3|What is the longest mountain range above water?|Andes|Rocky Mountains|Himalayas|Ural Mountains|The Andes run about 7,000 km down the west side of South America.
+3|What is the capital of Bhutan?|Thimphu|Paro|Kathmandu|Punakha|It's famous for being a capital city with no traffic lights.
+3|Which country's seat of government, at about 3,600 m, is the world's highest?|Bolivia|Ecuador|Nepal|Peru|La Paz is the seat of government; Bolivia's constitutional capital is Sucre.
+3|What is the largest landlocked country?|Kazakhstan|Mongolia|Chad|Bolivia|It's bigger than all of Western Europe.
+3|What is the lowest point on dry land?|Dead Sea shore|Death Valley|Lake Assal|Caspian Sea shore|It's about 430 metres below sea level.
+3|Which strait separates Asia from North America?|Bering Strait|Strait of Malacca|Strait of Hormuz|Davis Strait|It's about 82 km wide at its narrowest.
+3|What is the capital of Myanmar?|Naypyidaw|Yangon|Mandalay|Bagan|The government moved there from Yangon in 2005.
+3|Mount Kilimanjaro is in which country?|Tanzania|Kenya|Uganda|Ethiopia|At 5,895 m it's the highest free-standing mountain in the world.
+3|Which line of latitude passes through eight Indian states?|Tropic of Cancer|Equator|Tropic of Capricorn|Arctic Circle|It crosses Gujarat, Rajasthan, Madhya Pradesh, Chhattisgarh, Jharkhand, West Bengal, Tripura and Mizoram.
+3|Which capital city is built on 14 islands?|Stockholm|Venice|Amsterdam|Copenhagen|Venice is built on 118 small islands but isn't a national capital.
+3|Lake Titicaca is shared by Bolivia and which country?|Peru|Chile|Ecuador|Argentina|At about 3,800 m, it's often called the highest navigable lake in the world.
+3|What is the capital of Nigeria?|Abuja|Lagos|Kano|Ibadan|Abuja replaced Lagos as the capital in 1991.`},
 {id:'his',name:'History',c:'#d9a066',q:`
 1|Who was the first President of the United States?|George Washington|Abraham Lincoln|Thomas Jefferson|John Adams|Washington is the only president elected unanimously by the Electoral College.
 1|Which ancient wonder is still standing today?|Great Pyramid of Giza|Hanging Gardens of Babylon|Colossus of Rhodes|Lighthouse of Alexandria|It is the only one of the Seven Wonders of the Ancient World that survives.
 1|In which year did the Titanic sink?|1912|1905|1921|1898|It sank on its very first voyage after hitting an iceberg in the North Atlantic.
 1|Which people built Machu Picchu?|Inca|Aztec|Maya|Olmec|It was built in the 1400s high in the Andes of Peru.
 1|What did the Wright brothers achieve in 1903?|The first powered aeroplane flight|The first car|The first telephone call|The first hot-air balloon|Their first flight lasted 12 seconds and covered about 37 metres.
-1|In which year did World War II end?|1945|1944|1946|1939|The war began in 1939 and ended six years later in 1945.
+1|In which year did World War II end?|1945|1944|1946|1939|The war began in 1939 and ended six years later.
+1|Which ancient people built the pyramids at Giza?|Egyptians|Romans|Greeks|Vikings|The Great Pyramid was the tallest human-made structure for over 3,800 years.
+1|What were the seafaring warriors from Scandinavia called?|Vikings|Samurai|Spartans|Knights|Vikings didn't actually wear horned helmets into battle.
+1|Which nurse was known as "the Lady with the Lamp"?|Florence Nightingale|Marie Curie|Mother Teresa|Clara Barton|She cared for wounded soldiers in the Crimean War in the 1850s.
+1|Which country did the samurai warriors come from?|Japan|China|Korea|Mongolia|Samurai followed a code of honour later called bushido.
+1|How did ancient Egyptians preserve the bodies of the dead?|Mummification|Freezing|Smoking|Burying in ice|The whole process could take about 70 days.
+1|Whose team made the first long-lasting light bulb for homes, in 1879?|Thomas Edison|Alexander Graham Bell|Isaac Newton|Albert Einstein|Many inventors worked on light bulbs, but Edison's lasted long enough to be practical.
+1|Which city was the capital of the Roman Empire?|Rome|Athens|Paris|London|Legend says Rome was founded in 753 BC by Romulus.
+1|Who wrote the plays Romeo and Juliet and Hamlet?|William Shakespeare|Charles Dickens|Jane Austen|Mark Twain|He is credited with adding hundreds of words to English, like "lonely".
+1|What was built along China's northern border to keep out invaders?|The Great Wall|Hadrian's Wall|Berlin Wall|Western Wall|Despite the myth, it can't be seen from the Moon with the naked eye.
+1|Which US president led the country through its Civil War?|Abraham Lincoln|George Washington|Thomas Jefferson|Theodore Roosevelt|At 1.93 m, Lincoln was the tallest US president.
+1|What was the name of Christopher Columbus's main ship in 1492?|Santa María|Mayflower|Victoria|Endeavour|He sailed with two other ships, the Niña and the Pinta.
+1|What did ancient Egyptians write on?|Papyrus|Paper|Plastic|Silk|The word "paper" comes from "papyrus".
+1|Which war was fought from 1914 to 1918?|World War I|World War II|The Cold War|The Hundred Years' War|At the time it was called "the Great War".
+1|What did the Romans build to carry water into their cities?|Aqueducts|Canals|Pipelines|Dams|Some Roman aqueducts still carry water today.
 2|In which city was Julius Caesar assassinated?|Rome|Athens|Alexandria|Carthage|He was killed on the Ides of March, 15 March 44 BC.
 2|Who was the first woman to win a Nobel Prize?|Marie Curie|Florence Nightingale|Rosalind Franklin|Ada Lovelace|Curie won twice, in physics (1903) and chemistry (1911).
 2|In which year did the Berlin Wall fall?|1989|1991|1985|1979|It had divided East and West Berlin for 28 years.
-2|Which ship carried the Pilgrims to America in 1620?|Mayflower|Santa María|Endeavour|Beagle|The Santa María was Columbus's ship in 1492.
+2|Which ship carried the Pilgrims to America in 1620?|Mayflower|Santa María|Endeavour|Beagle|The crossing, with about 100 passengers, took 66 days.
 2|Who painted the ceiling of the Sistine Chapel?|Michelangelo|Leonardo da Vinci|Raphael|Donatello|He painted it from 1508 to 1512, mostly standing on scaffolding, not lying down.
-2|Which war was fought between the northern and southern United States?|The Civil War|The War of 1812|The Revolutionary War|The Spanish–American War|It lasted from 1861 to 1865.
+2|What was the war between the northern and southern United States called?|The Civil War|The War of 1812|The Revolutionary War|The Spanish–American War|It lasted from 1861 to 1865.
 2|What was the first artificial satellite, launched in 1957?|Sputnik 1|Explorer 1|Vostok 1|Apollo 1|It was about the size of a beach ball and beeped radio signals for three weeks.
 2|Which queen ruled Britain for over 63 years in the 1800s?|Queen Victoria|Elizabeth I|Mary I|Anne|Her record was only beaten by Elizabeth II, who reigned for 70 years.
+2|Who crowned himself Emperor of the French in 1804?|Napoleon Bonaparte|Louis XIV|Charlemagne|Louis XVI|He was about average height; the "short" image came largely from British cartoons.
+2|Whose expedition made the first voyage around the world?|Ferdinand Magellan|Christopher Columbus|Vasco da Gama|James Cook|Magellan was killed on the way, and only 18 of his crew made it home in 1522.
+2|The Rosetta Stone helped scholars read which writing?|Egyptian hieroglyphs|Cuneiform|Linear B|Maya glyphs|It carries the same decree in hieroglyphs, Demotic and ancient Greek.
+2|Which Roman city was buried by Mount Vesuvius in AD 79?|Pompeii|Athens|Carthage|Troy|The ash preserved the town so well that loaves of bread were found in an oven.
+2|What was the trade route linking China with the Mediterranean called?|The Silk Road|The Spice Way|The Amber Road|The Royal Road|Silk was only part of it; paper, gunpowder and ideas travelled along it too.
+2|In which year did humans first land on the Moon?|1969|1965|1972|1975|Hundreds of millions of people watched it live on television.
+2|Which empire was founded by Genghis Khan?|Mongol Empire|Ottoman Empire|Persian Empire|Roman Empire|At its height it was the largest connected land empire in history.
+2|Who was the British prime minister for most of World War II?|Winston Churchill|Neville Chamberlain|Clement Attlee|Margaret Thatcher|He also won the Nobel Prize in Literature, in 1953.
+2|What is the name for the great revival of art and learning in Europe that began in the 1300s?|The Renaissance|The Enlightenment|The Reformation|The Industrial Revolution|It began in Italian cities such as Florence.
+2|Who was the first Roman emperor?|Augustus|Julius Caesar|Nero|Constantine|Julius Caesar was never emperor; his adopted heir Augustus was.
+2|Which document, sealed in England in 1215, limited the king's power?|Magna Carta|Bill of Rights|Domesday Book|Act of Union|King John agreed to it at Runnymede, beside the River Thames.
+2|Who led the Soviet Union through World War II?|Joseph Stalin|Vladimir Lenin|Nikita Khrushchev|Leon Trotsky|"Stalin" was an adopted name meaning "man of steel".
 3|Who was the last active pharaoh of ancient Egypt?|Cleopatra VII|Tutankhamun|Ramesses II|Nefertiti|Cleopatra lived closer in time to the Moon landing than to the building of the Great Pyramid.
-3|Whose expedition made the first voyage around the world?|Ferdinand Magellan|Christopher Columbus|Vasco da Gama|James Cook|Magellan was killed on the way, and only 18 of his crew made it home in 1522.
-3|The Rosetta Stone helped scholars read which writing?|Egyptian hieroglyphs|Cuneiform|Linear B|Maya glyphs|It carries the same decree in hieroglyphs, Demotic and ancient Greek.
-3|Which city was buried by Mount Vesuvius in AD 79?|Pompeii|Athens|Carthage|Troy|The ash preserved the town so well that loaves of bread were found in an oven.
 3|Who first united China as its first emperor?|Qin Shi Huang|Kublai Khan|Sun Yat-sen|Confucius|He was buried with the Terracotta Army, thousands of life-size clay soldiers.
-3|What was the trade route linking China with the Mediterranean called?|The Silk Road|The Spice Way|The Amber Road|The Royal Road|Silk was only part of it; paper, gunpowder and ideas travelled along it too.`},
+3|Which battle in 1066 brought the Normans to power in England?|Battle of Hastings|Battle of Agincourt|Battle of Bosworth|Battle of Stamford Bridge|The story is told on the Bayeux Tapestry, about 70 metres long.
+3|Which Chinese dynasty built most of the Great Wall that survives today?|Ming|Qin|Han|Tang|The Qin built earlier walls, but most of the brick sections we see are Ming.
+3|In which year did the storming of the Bastille begin the French Revolution?|1789|1776|1804|1815|14 July is still France's national day.
+3|Which general crossed the Alps with war elephants to attack Rome?|Hannibal|Scipio Africanus|Hamilcar|Spartacus|He set out from Spain in 218 BC with about 37 elephants.
+3|In which year did Constantinople fall to the Ottoman Turks?|1453|1204|1492|1571|In 1204 the city had been sacked by crusaders.
+3|Which treaty formally ended World War I with Germany in 1919?|Treaty of Versailles|Treaty of Paris|Treaty of Utrecht|Treaty of Westphalia|It was signed five years to the day after Archduke Franz Ferdinand was shot.
+3|Who was the last Tsar of Russia?|Nicholas II|Alexander III|Peter the Great|Ivan IV|He and his family were killed in 1918.
+3|Which ancient wonder stood beside the harbour of Rhodes?|Colossus of Rhodes|Lighthouse of Alexandria|Mausoleum at Halicarnassus|Temple of Artemis|It stood for only about 54 years before an earthquake toppled it.
+3|Which people built Tenochtitlan, where Mexico City stands today?|Aztecs|Maya|Inca|Olmecs|It was built on an island in a lake, linked to land by causeways.
+3|In which year did the Western Roman Empire fall, by tradition?|AD 476|AD 410|AD 1453|AD 312|In 476 the last western emperor, Romulus Augustulus, was removed from power.
+3|Who wrote The Communist Manifesto with Friedrich Engels?|Karl Marx|Vladimir Lenin|Leon Trotsky|Mao Zedong|It was published in 1848.
+3|What was the code name for the Allied invasion of Normandy in 1944?|Operation Overlord|Operation Barbarossa|Operation Market Garden|Operation Torch|Barbarossa was Germany's 1941 invasion of the Soviet Union.
+3|Whose nearly intact tomb did Howard Carter find in 1922?|Tutankhamun|Ramesses II|Khufu|Akhenaten|The boy king's gold death mask weighs about 10 kg.
+3|Who led the first expedition to reach the South Pole, in 1911?|Roald Amundsen|Robert Falcon Scott|Ernest Shackleton|Edmund Hillary|Scott's team arrived about five weeks later.
+3|Which empire did Suleiman the Magnificent rule?|Ottoman|Mughal|Safavid|Byzantine|He reigned for 46 years, from 1520 to 1566.
+3|Which was the first country to give women the vote in national elections?|New Zealand|USA|UK|Finland|It happened in 1893.
+3|In which year did the Chernobyl nuclear disaster happen?|1986|1979|1991|1984|The nearby town of Pripyat has been empty ever since.
+3|Who became South Africa's president after its first fully democratic election, in 1994?|Nelson Mandela|F. W. de Klerk|Thabo Mbeki|Jacob Zuma|He had spent 27 years in prison.`},
 {id:'ani',name:'Animals',c:'#a8e05f',q:`
 1|What is the largest animal known to have ever lived?|Blue whale|African elephant|Megalodon|Brachiosaurus|A blue whale's tongue alone can weigh as much as an elephant.
-1|How many legs does a spider have?|8|6|10|12|Insects have six legs. Spiders are arachnids, not insects.
+1|How many legs does a spider have?|8|6|10|12|Spiders are arachnids, not insects.
 1|What is a baby kangaroo called?|Joey|Cub|Kid|Calf|A newborn joey is about the size of a jellybean.
 1|Which is the fastest land animal?|Cheetah|Lion|Horse|Greyhound|A cheetah can sprint at around 100 km/h, but only for about 30 seconds.
 1|What do giant pandas mostly eat?|Bamboo|Fish|Fruit|Insects|A panda can spend 12 hours a day eating.
 1|Which animal is called the "ship of the desert"?|Camel|Horse|Elephant|Donkey|A camel's hump stores fat, not water.
+1|What is a group of lions called?|A pride|A pack|A herd|A school|Lionesses do most of the hunting for the pride.
+1|Which animal is called the "king of the jungle"?|Lion|Tiger|Elephant|Gorilla|Lions actually live mostly on grasslands, not in jungles.
+1|How many legs does an insect have?|6|8|4|10|Every insect has three body parts: head, thorax and abdomen.
+1|What does a caterpillar turn into?|A butterfly or moth|A bee|A beetle|A spider|There are about ten kinds of moth for every kind of butterfly.
+1|Which animal has a long trunk?|Elephant|Giraffe|Rhino|Hippo|An elephant's trunk has tens of thousands of muscles.
+1|What is the tallest animal?|Giraffe|Elephant|Camel|Ostrich|A giraffe's neck has seven bones, the same number as yours.
+1|What is a baby dog called?|Puppy|Kitten|Calf|Lamb|Puppies are born unable to see or hear.
+1|Which bird can't fly but is an excellent swimmer?|Penguin|Puffin|Seagull|Swan|Emperor penguins can dive deeper than 500 metres.
+1|Which striped African animal is related to the horse?|Zebra|Okapi|Tapir|Antelope|Every zebra's stripe pattern is unique, like a fingerprint.
+1|What is a group of fish called?|A school|A pack|A flock|A herd|Some fish swim in schools of millions.
+1|Which insect makes honey?|Bee|Ant|Wasp|Butterfly|Bees visit around two million flowers to make about 500 g of honey.
+1|Which slow animal carries its shell on its back and can live over 150 years?|Tortoise|Rabbit|Frog|Squirrel|Giant tortoises are among the longest-living animals on land.
+1|What is a baby sheep called?|Lamb|Kid|Foal|Calf|A baby goat is a kid and a baby horse is a foal.
+1|Which lizard is famous for changing colour?|Chameleon|Iguana|Gecko|Komodo dragon|Chameleons change colour mostly to show mood and control temperature, not only to hide.
 2|How many hearts does an octopus have?|3|1|2|4|Two hearts pump blood through the gills and one pumps it round the body. Its blood is blue.
 2|What is the only mammal that can truly fly?|Bat|Flying squirrel|Sugar glider|Colugo|Flying squirrels and sugar gliders can only glide.
 2|Which bird lays the largest eggs?|Ostrich|Emu|Albatross|Eagle|One ostrich egg holds about as much as two dozen hen's eggs.
-2|What is a group of lions called?|A pride|A pack|A herd|A school|Lionesses do most of the hunting for the pride.
 2|What colour is a polar bear's skin?|Black|White|Pink|Grey|Its fur is actually see-through and hollow; it only looks white.
 2|How do honeybees tell each other where flowers are?|By dancing|By humming|By leaving notes of wax|By flashing their wings|The "waggle dance" shows the direction and distance of the food.
 2|Which sea creature has no brain, heart or bones?|Jellyfish|Octopus|Crab|Seahorse|Jellyfish have drifted through the oceans for over 500 million years.
 2|Which mammal lays eggs?|Platypus|Kangaroo|Koala|Armadillo|The platypus and the echidnas are the only living mammals that lay eggs.
-3|What is the fastest animal on Earth, in a dive?|Peregrine falcon|Golden eagle|Swift|Albatross|In a hunting dive a peregrine can pass 320 km/h.
-3|Which animal has the longest pregnancy?|African elephant|Blue whale|Giraffe|Rhinoceros|An elephant carries its baby for about 22 months.
-3|What is a group of flamingos called?|A flamboyance|A parade|A blush|A carnival|Flamingos are pink because of the shrimp and algae they eat.
+2|What is a group of flamingos called?|A flamboyance|A parade|A blush|A carnival|Flamingos are pink because of the shrimp and algae they eat.
+2|What is the fastest animal on Earth, in a dive?|Peregrine falcon|Golden eagle|Swift|Albatross|In a hunting dive a peregrine can pass 320 km/h.
+2|Which land animal has the longest pregnancy?|African elephant|Giraffe|Rhinoceros|Horse|An elephant carries its baby for about 22 months.
+2|What is the largest living lizard?|Komodo dragon|Green iguana|Gila monster|Frilled lizard|It can grow to 3 metres long and lives on just a few Indonesian islands.
+2|How many legs does a lobster have?|10|8|6|12|Lobsters have taste receptors on their legs.
+2|What is the largest kind of fish?|Whale shark|Great white shark|Manta ray|Bluefin tuna|Despite its size it eats mostly tiny plankton.
+2|Which animal has the thickest fur of any mammal?|Sea otter|Polar bear|Arctic fox|Yak|It has up to a million hairs in each square inch of skin.
+2|Which is the slowest mammal?|Sloth|Koala|Panda|Hedgehog|Algae grows in a sloth's fur, giving it a greenish tint.
+2|What is an adult male deer called?|Stag|Ram|Boar|Drake|Antlers are among the fastest-growing tissues of any animal.
+2|What do we call animals that are active at night?|Nocturnal|Diurnal|Migratory|Dormant|Owls can turn their heads about 270 degrees.
+2|Which big cat can't fully pull in its claws?|Cheetah|Lion|Tiger|Leopard|The claws grip the ground when it sprints, like running spikes.
+2|Which animal has the largest eyes in the animal kingdom?|Colossal squid|Blue whale|Ostrich|Owl|Each eye is about 27 cm across, the size of a football.
+2|How many chambers does a cow's stomach have?|4|1|2|3|Cows bring food back up to chew again; this is called chewing the cud.
 3|How many eyes does a honeybee have?|5|2|4|8|Two big compound eyes, plus three small simple eyes on top of its head.
-3|What is the largest living lizard?|Komodo dragon|Green iguana|Gila monster|Frilled lizard|It can grow to 3 metres long and lives on just a few Indonesian islands.
-3|Which animal has the strongest bite ever measured?|Saltwater crocodile|Great white shark|Lion|Hippopotamus|Its bite has been measured at over 16,000 newtons.`},
+3|Which animal has the strongest bite ever measured?|Saltwater crocodile|Great white shark|Lion|Hippopotamus|Its bite has been measured at over 16,000 newtons.
+3|Which is the only bird that can fly backwards?|Hummingbird|Kingfisher|Swallow|Swift|Its wings can beat more than 50 times a second.
+3|Which animal has the highest blood pressure of any mammal?|Giraffe|Elephant|Blue whale|Horse|It needs it to push blood all the way up that long neck to the brain.
+3|Which is the longest-living vertebrate known?|Greenland shark|Galápagos tortoise|Bowhead whale|Koi carp|Some are thought to be around 400 years old.
+3|What is a Portuguese man o' war?|A colony of tiny organisms|A jellyfish|A squid|A sea snail|It looks like one jellyfish but is made of many small organisms working together.
+3|Which bird has the largest wingspan?|Wandering albatross|Andean condor|Golden eagle|Bald eagle|Its wings stretch about 3.5 metres, and it can glide for hours without flapping.
+3|Which is the closest living relative of humans?|Chimpanzee|Gorilla|Orangutan|Gibbon|Chimpanzees and bonobos share about 98 to 99% of our DNA.
+3|Which Mexican salamander can regrow its limbs and even parts of its heart?|Axolotl|Newt|Olm|Hellbender|It keeps its feathery baby gills for its whole life.
+3|What is the largest kind of penguin?|Emperor penguin|King penguin|Adélie penguin|Gentoo penguin|Emperors can stand over 1.1 metres tall.
+3|Which is the only continent with no native ants?|Antarctica|Australia|Europe|South America|Scientists estimate there are about 20 quadrillion ants on Earth.
+3|What is a tardigrade's common nickname?|Water bear|Sea monkey|Mud puppy|Velvet worm|They can survive being dried out, frozen and even exposed to outer space.
+3|What is a female fox called?|Vixen|Doe|Sow|Jenny|A male fox is called a dog, or a tod.
+3|Which animal makes the longest migration?|Arctic tern|Humpback whale|Monarch butterfly|Wildebeest|It flies from the Arctic to the Antarctic and back every year, around 70,000 km.
+3|Which bird lays its eggs in other birds' nests?|Cuckoo|Robin|Sparrow|Magpie|The cuckoo chick often pushes the host's own eggs out of the nest.
+3|How many arms does a typical starfish have?|5|6|8|4|Some species have up to 40 arms, and they can regrow lost ones.
+3|Which animal makes the loudest sound of any animal?|Sperm whale|Blue whale|Howler monkey|Lion|Its clicks can reach about 230 decibels underwater.
+3|Which is the only marsupial found in the USA and Canada?|Virginia opossum|Kangaroo rat|Raccoon|Skunk|It often "plays dead" when threatened.
+3|Which snake grows the longest?|Reticulated python|Green anaconda|King cobra|Boa constrictor|The green anaconda is heavier, but the reticulated python grows longer.
+3|A group of which animal is called a "crash"?|Rhinoceros|Hippopotamus|Elephant|Buffalo|A group of hippos is called a bloat.`},
 {id:'spo',name:'Sports',c:'#ff7a59',q:`
 1|How many players does a football (soccer) team have on the pitch?|11|10|9|12|A match can be abandoned if a team drops below seven players.
 1|In which sport do you hit a shuttlecock?|Badminton|Tennis|Squash|Table tennis|A badminton smash can be faster than 400 km/h, the quickest in any racket sport.
@@ -333,20 +573,60 @@ const CATS=[
 1|In cricket, how many runs for hitting the ball over the boundary without a bounce?|6|4|5|8|If it bounces before the boundary, it's worth 4.
 1|Which sport is played at Wimbledon?|Tennis|Golf|Cricket|Polo|Wimbledon is the oldest tennis tournament in the world, first played in 1877.
 1|How many holes are in a standard round of golf?|18|9|12|21|The 18-hole round was set at St Andrews in Scotland in 1764.
+1|In basketball, how many points is a shot from beyond the arc?|3|2|4|1|The NBA added the three-point line in 1979.
+1|What does the chequered flag mean in motor racing?|The race is over|Danger ahead|Come into the pits|One lap to go|It is waved first at the winner as they cross the line.
+1|How many players are on a volleyball team on court?|6|5|7|9|Volleyball was invented in 1895 as a gentler game than basketball.
+1|In which sport do you score a "try"?|Rugby|Football|Hockey|Baseball|In rugby union a try is worth 5 points.
+1|How many players from each basketball team are on the court at once?|5|6|7|11|James Naismith invented basketball in 1891, using peach baskets as hoops.
+1|In which sport is a puck used?|Ice hockey|Golf|Cricket|Polo|Pucks are frozen before games so they don't bounce.
+1|How many points is a touchdown worth in American football?|6|3|7|1|The kick that follows can add one more point.
+1|What shape is a rugby ball?|Oval|Round|Square|Triangular|The game is named after Rugby School in England.
+1|In tennis, what is a score of zero called?|Love|Nil|Zero|Duck|A "duck" is zero runs for a batter in cricket.
+1|Which sport is played on ice with brooms and heavy stones?|Curling|Ice hockey|Bobsleigh|Figure skating|The best curling stones come from granite on a small Scottish island, Ailsa Craig.
+1|How many players are on a cricket team?|11|9|12|15|A Test match can last five days and still end in a draw.
+1|What is the area where a boxing match takes place called?|Ring|Court|Pitch|Field|Boxing rings are square, despite the name.
+1|How often are the Summer Olympics usually held?|Every 4 years|Every year|Every 2 years|Every 5 years|The Tokyo 2020 Games were moved to 2021, the first postponement in Olympic history.
+1|What colour is the bullseye ring at the centre of an archery target?|Gold|Red|Blue|Black|Hitting the inner gold ring scores 10 points.
 2|Which country has won the most FIFA World Cups?|Brazil|Germany|Italy|Argentina|Brazil has won five times and has played at every World Cup.
 2|How long is a marathon?|42.195 km|40 km|26 km|50 km|The odd distance comes from the 1908 London Olympics route, which ended at the royal box.
-2|In basketball, how many points is a shot from beyond the arc?|3|2|4|1|Basketball was invented in 1891 by James Naismith, using peach baskets.
 2|What is the national sport of Japan?|Sumo wrestling|Judo|Karate|Baseball|Many sumo bouts are over in less than ten seconds.
-2|How many players are on a cricket team?|11|9|12|15|A Test match can last five days and still end in a draw.
 2|In chess, which piece moves only diagonally?|Bishop|Rook|Knight|King|Each bishop stays on the same colour square for the whole game.
 2|Who has won the most Olympic gold medals?|Michael Phelps|Usain Bolt|Carl Lewis|Larisa Latynina|Phelps won 23 golds in swimming across four Olympic Games.
-2|What does the chequered flag mean in motor racing?|The race is over|Danger ahead|Come into the pits|One lap to go|It is waved first at the winner as they cross the line.
-3|How many players are on a volleyball team on court?|6|5|7|9|Volleyball was invented in 1895 as a gentler game than basketball.
-3|What is the maximum break in snooker?|147|155|100|180|180 is the top score with three darts.
-3|What was Usain Bolt's 100 m world record time, set in 2009?|9.58 seconds|9.69 seconds|9.79 seconds|9.63 seconds|9.69 was his time at the 2008 Olympics, and 9.63 at the 2012 Olympics.
-3|Where were the first modern Olympic Games held, in 1896?|Athens|Paris|London|St. Louis|About 240 athletes from 14 nations took part.
-3|What is three strikes in a row called in bowling?|A turkey|A hat-trick|A triple|An eagle|A perfect game is 12 strikes in a row, for a score of 300.
-3|Which country hosted the first Cricket World Cup, in 1975?|England|Australia|India|West Indies|The West Indies won it, beating Australia in the final at Lord's.`},
+2|What is the maximum break in snooker?|147|155|100|180|180 is the top score with three darts.
+2|What was Usain Bolt's 100 m world record time, set in 2009?|9.58 seconds|9.69 seconds|9.79 seconds|9.63 seconds|9.69 was his time at the 2008 Olympics, and 9.63 at the 2012 Olympics.
+2|Where were the first modern Olympic Games held, in 1896?|Athens|Paris|London|St. Louis|About 240 athletes from 14 nations took part.
+2|What is three strikes in a row called in bowling?|A turkey|A hat-trick|A triple|An eagle|A perfect game is 12 strikes in a row, for a score of 300.
+2|Which country hosted the first Cricket World Cup, in 1975?|England|Australia|India|West Indies|The West Indies won it, beating Australia in the final at Lord's.
+2|What colour jersey does the leader of the Tour de France wear?|Yellow|Red|Green|Pink|Pink is worn by the leader of Italy's Giro d'Italia.
+2|Which country won the first FIFA World Cup, in 1930?|Uruguay|Brazil|Argentina|Italy|Uruguay also hosted it.
+2|How long is an Olympic swimming pool?|50 m|25 m|100 m|75 m|It holds about 2.5 million litres of water.
+2|In golf, what is one stroke under par on a hole called?|Birdie|Eagle|Bogey|Albatross|An eagle is two under par; a bogey is one over.
+2|How many players are on a rugby union team on the pitch?|15|11|13|7|Rugby league uses 13 players, and rugby sevens uses 7.
+2|Which tennis Grand Slam is played on clay?|French Open|Wimbledon|US Open|Australian Open|Rafael Nadal won it a record 14 times.
+2|In which country did table tennis begin?|England|China|Japan|Sweden|It started as an after-dinner game in Victorian England, sometimes using books as a net.
+2|In which sport is the Ryder Cup played?|Golf|Tennis|Cricket|Sailing|It's played between Europe and the USA every two years.
+2|How many players does a field hockey team have on the pitch?|11|6|9|12|Ice hockey teams have six on the ice.
+2|Which boxer called himself "The Greatest"?|Muhammad Ali|Mike Tyson|Joe Frazier|George Foreman|He won Olympic gold in 1960 under his birth name, Cassius Clay.
+3|How high is a regulation basketball hoop?|3.05 m (10 ft)|2.75 m (9 ft)|3.35 m (11 ft)|3.66 m (12 ft)|James Naismith nailed his first peach basket to a balcony that happened to be 10 feet high.
+3|Which man has won the most Grand Slam singles titles?|Novak Djokovic|Roger Federer|Rafael Nadal|Pete Sampras|He reached 24 titles in 2023.
+3|What is the most clubs a golfer may carry in a round?|14|12|16|18|Carrying more brings a penalty.
+3|In which year did India win its first Cricket World Cup?|1983|1987|2011|1975|Kapil Dev's team beat the West Indies at Lord's.
+3|How long is a cricket pitch?|22 yards|20 yards|25 yards|24 yards|That's about 20.12 metres, an old unit called a "chain".
+3|Which city hosted the 2016 Summer Olympics?|Rio de Janeiro|London|Tokyo|Beijing|It was the first Olympic Games held in South America.
+3|Roughly how long is a typical Formula 1 Grand Prix?|305 km|200 km|500 km|150 km|Monaco is the exception, at about 260 km.
+3|In darts, what is the highest checkout possible with three darts?|170|180|160|150|It's done with treble 20, treble 20 and the bullseye.
+3|Who scored the first perfect 10 in Olympic gymnastics?|Nadia Comăneci|Olga Korbut|Simone Biles|Mary Lou Retton|In 1976 the scoreboard showed "1.00" because it couldn't display a 10.
+3|How many players does each water polo team have in the water?|7|6|5|9|Players can't touch the bottom, so they tread water for the whole match.
+3|In golf, what is three under par on a single hole called?|Albatross|Eagle|Condor|Birdie|A condor, four under par, has happened only a handful of times.
+3|Which country has won the most Olympic gold medals overall?|USA|Soviet Union|China|Great Britain|The USA has won over 1,000 Summer Olympic golds.
+3|Who was the first man to score a double century in a one-day international?|Sachin Tendulkar|Virender Sehwag|Rohit Sharma|Chris Gayle|He made 200 not out against South Africa in 2010.
+3|In which sport is the Stanley Cup awarded?|Ice hockey|Baseball|Basketball|American football|First given in 1893, it's the oldest professional sports trophy in North America.
+3|How many balls are on a snooker table at the start of a frame, including the cue ball?|22|16|21|15|15 reds, 6 colours and the white.
+3|Which footballer has won the most Ballon d'Or awards?|Lionel Messi|Cristiano Ronaldo|Michel Platini|Johan Cruyff|Messi has won it eight times.
+3|Where did the game of polo begin?|Persia|India|England|Argentina|Modern polo rules came from Manipur in India, where British officers learned the game.
+3|How heavy is the men's Olympic shot put?|7.26 kg|5 kg|10 kg|4 kg|That's 16 pounds. The women's shot weighs 4 kg.
+3|How many NBA titles did the Chicago Bulls win in the 1990s?|6|3|4|5|They won two sets of three in a row, led by Michael Jordan.
+3|How many players are on a Kabaddi team on the mat?|7|5|9|11|The raider must keep chanting "kabaddi" in one breath while in the opponents' half.`},
 {id:'mus',name:'Movies & music',c:'#e86bd7',q:`
 1|Which film follows a clownfish searching for his son?|Finding Nemo|Shark Tale|The Little Mermaid|Moana|Real clownfish can change from male to female.
 1|Who is the toy cowboy in Toy Story?|Woody|Buzz|Jessie|Rex|Toy Story (1995) was the first feature film made entirely by computer animation.
@@ -354,20 +634,60 @@ const CATS=[
 1|Which boy wizard goes to Hogwarts School?|Harry Potter|Gandalf|Merlin|Frodo Baggins|The eight Harry Potter films came out over ten years, from 2001 to 2011.
 1|What is the snowman called in Frozen?|Olaf|Sven|Kristoff|Hans|Sven is the reindeer and Kristoff the ice harvester.
 1|Which superhero is known as the "Man of Steel"?|Superman|Iron Man|Batman|Captain America|Superman first appeared in comics in 1938.
+1|How many musicians play in a quartet?|4|3|5|8|A string quartet is two violins, a viola and a cello.
+1|Which film series features the line "May the Force be with you"?|Star Wars|Star Trek|The Matrix|Dune|The first Star Wars film came out in 1977.
+1|What is the name of the lion cub hero of The Lion King?|Simba|Mufasa|Scar|Nala|"Simba" means "lion" in Swahili.
+1|What are the little yellow helpers in Despicable Me called?|Minions|Smurfs|Trolls|Oompa Loompas|They speak a made-up language mixing words from many real ones.
+1|Which stringed instrument is plucked and often stands taller than the player?|Harp|Violin|Ukulele|Mandolin|A concert harp has 47 strings.
+1|In which film does Elsa have icy powers?|Frozen|Moana|Tangled|Brave|"Let It Go" won the Oscar for Best Original Song.
+1|Which superhero protects Gotham City?|Batman|Superman|Spider-Man|Iron Man|Batman first appeared in comics in 1939.
+1|How many members did the Beatles have?|4|3|5|6|John, Paul, George and Ringo were all from Liverpool.
+1|Which instrument do you play by hitting it with sticks?|Drum|Flute|Trumpet|Violin|Timpani, or kettle drums, can be tuned to play different notes.
+1|What is Disney's most famous cartoon mouse called?|Mickey Mouse|Jerry|Speedy Gonzales|Stuart Little|Mickey first appeared in Steamboat Willie in 1928.
+1|What does a conductor wave to lead an orchestra?|A baton|A bow|A pen|A drumstick|Some conductors use only their hands.
+1|What is Spider-Man's real name?|Peter Parker|Bruce Wayne|Clark Kent|Tony Stark|Bruce Wayne is Batman, Clark Kent is Superman and Tony Stark is Iron Man.
+1|Which green ogre lives in a swamp?|Shrek|Hulk|Grinch|Yoda|Shrek won the first-ever Oscar for Best Animated Feature, in 2002.
+1|Which of these is a woodwind instrument?|Flute|Trumpet|Trombone|Tuba|A flute counts as woodwind even when it's made of metal, because of how the sound is made.
 2|Who composed the "Moonlight" Sonata?|Ludwig van Beethoven|Wolfgang Amadeus Mozart|Johann Sebastian Bach|Frédéric Chopin|Beethoven kept composing even after he had become almost completely deaf.
 2|Which band sang "Hey Jude" and "Let It Be"?|The Beatles|The Rolling Stones|Queen|ABBA|By most estimates the Beatles have sold more records than any other act.
 2|Who is known as the "King of Pop"?|Michael Jackson|Elvis Presley|Prince|Freddie Mercury|His 1982 album Thriller is the best-selling album of all time.
-2|How many musicians play in a quartet?|4|3|5|8|A string quartet is two violins, a viola and a cello.
-2|Which film series features the line "May the Force be with you"?|Star Wars|Star Trek|The Matrix|Dune|The first Star Wars film came out in 1977.
 2|Which instrument did Jimi Hendrix famously play?|Electric guitar|Drums|Saxophone|Piano|Hendrix was left-handed and often played a right-handed guitar flipped upside down.
 2|Which group sang "Dancing Queen"?|ABBA|Bee Gees|Boney M.|Fleetwood Mac|ABBA won Eurovision for Sweden in 1974 with "Waterloo".
+2|What colour are Dorothy's slippers in the 1939 film The Wizard of Oz?|Ruby red|Silver|Gold|Emerald green|In the original book they are silver; the film changed them to show off Technicolor.
+2|Who composed "The Four Seasons"?|Antonio Vivaldi|Mozart|Bach|Handel|Each of its four violin concertos comes with a poem, probably written by Vivaldi himself.
+2|What was Walt Disney's first full-length animated film?|Snow White and the Seven Dwarfs|Pinocchio|Fantasia|Bambi|It premiered in 1937, when many in Hollywood expected it to flop.
+2|How many symphonies did Beethoven complete?|9|5|12|41|The Ninth ends with the "Ode to Joy", now the anthem of the European Union.
+2|What is a scale with five notes per octave called?|Pentatonic|Chromatic|Diatonic|Octatonic|Play only the black keys of a piano and you get a pentatonic scale.
+2|Who directed Jurassic Park (1993)?|Steven Spielberg|James Cameron|George Lucas|Ridley Scott|The T. rex roar mixes sounds from a baby elephant, a tiger and an alligator.
+2|Which film features a time-travelling DeLorean car?|Back to the Future|The Terminator|Star Trek|Interstellar|It has to reach 88 miles per hour to travel through time.
+2|Who played Jack in the 1997 film Titanic?|Leonardo DiCaprio|Brad Pitt|Matt Damon|Johnny Depp|Titanic won 11 Oscars, a joint record.
+2|Who composed the opera The Magic Flute?|Mozart|Beethoven|Bach|Handel|Mozart wrote more than 600 works and died aged just 35.
+2|Which singer is known as the "Queen of Pop"?|Madonna|Lady Gaga|Beyoncé|Taylor Swift|Guinness lists her as the best-selling female recording artist of all time.
+2|Freddie Mercury was the lead singer of which band?|Queen|The Rolling Stones|Led Zeppelin|The Who|"Bohemian Rhapsody" was released in 1975.
+2|Which note lasts four beats in common time?|Semibreve (whole note)|Minim (half note)|Crotchet (quarter note)|Quaver (eighth note)|A minim gets two beats and a crotchet gets one.
+2|Which film series stars Captain Jack Sparrow?|Pirates of the Caribbean|Hook|Treasure Planet|Peter Pan|It was inspired by a ride at Disneyland.
+2|What is the highest female singing voice?|Soprano|Alto|Tenor|Baritone|Tenor is usually the highest male voice.
+2|Which film is about a little robot cleaning up an abandoned Earth?|WALL-E|Robots|Big Hero 6|The Iron Giant|The film has almost no dialogue for its first 40 minutes.
 3|Which film won the very first Academy Award for Best Picture?|Wings|Metropolis|The Jazz Singer|Gone with the Wind|Wings was a silent film about First World War pilots.
-3|What colour are Dorothy's slippers in the 1939 film The Wizard of Oz?|Ruby red|Silver|Gold|Emerald green|In the original book they are silver; the film changed them to show off Technicolor.
-3|Who composed "The Four Seasons"?|Antonio Vivaldi|Mozart|Bach|Handel|Each of its four violin concertos comes with a poem, probably written by Vivaldi himself.
-3|What was Walt Disney's first full-length animated film?|Snow White and the Seven Dwarfs|Pinocchio|Fantasia|Bambi|It premiered in 1937, when many in Hollywood expected it to flop.
-3|How many symphonies did Beethoven complete?|9|5|12|41|The Ninth ends with the "Ode to Joy", now the anthem of the European Union.
-3|What is a scale with five notes per octave called?|Pentatonic|Chromatic|Diatonic|Octatonic|Play only the black keys of a piano and you get a pentatonic scale.
-3|Who directed Jurassic Park (1993)?|Steven Spielberg|James Cameron|George Lucas|Ridley Scott|The T. rex roar mixes sounds from a baby elephant, a tiger and an alligator.`},
+3|Which film was the first to win all five major Oscars?|It Happened One Night|Gone with the Wind|Casablanca|Ben-Hur|Only One Flew Over the Cuckoo's Nest and The Silence of the Lambs have done it since.
+3|Who composed the opera La Traviata?|Giuseppe Verdi|Giacomo Puccini|Gioachino Rossini|Richard Wagner|Its first night in Venice, in 1853, was a flop.
+3|Which of these films won 11 Oscars?|The Lord of the Rings: The Return of the King|Avatar|The Godfather|Gladiator|It won every award it was nominated for, tying the record of Ben-Hur and Titanic.
+3|What is the musical term for gradually getting louder?|Crescendo|Diminuendo|Staccato|Legato|Diminuendo means gradually getting quieter.
+3|Who directed Seven Samurai (1954)?|Akira Kurosawa|Yasujirō Ozu|Hayao Miyazaki|Kenji Mizoguchi|It inspired the Hollywood western The Magnificent Seven.
+3|Who wrote the music for the Star Wars films?|John Williams|Hans Zimmer|Ennio Morricone|Howard Shore|He also scored Jaws, E.T. and the first three Harry Potter films.
+3|What is the best-selling single of all time?|White Christmas|Candle in the Wind 1997|Shape of You|Bohemian Rhapsody|Bing Crosby's recording has sold an estimated 50 million copies.
+3|Which instrument is Yo-Yo Ma famous for playing?|Cello|Violin|Piano|Viola|He has won more than 15 Grammy Awards.
+3|What was the first feature film with synchronised talking scenes?|The Jazz Singer|Wings|Metropolis|Citizen Kane|It came out in 1927.
+3|Which Studio Ghibli film won the Oscar for Best Animated Feature in 2003?|Spirited Away|My Neighbor Totoro|Princess Mononoke|Howl's Moving Castle|Its director, Hayao Miyazaki, won again in 2024 with The Boy and the Heron.
+3|How many semitones are in an octave?|12|8|7|10|That's why a piano keyboard repeats its pattern of 7 white and 5 black keys.
+3|Who directed Pather Panchali (1955)?|Satyajit Ray|Raj Kapoor|Guru Dutt|Bimal Roy|Ray received an honorary Oscar in 1992.
+3|Which band released the album The Dark Side of the Moon?|Pink Floyd|Led Zeppelin|The Beatles|Genesis|It stayed on the US Billboard 200 album chart for over 900 weeks.
+3|Which musical features the song "Memory"?|Cats|Les Misérables|The Phantom of the Opera|Evita|Andrew Lloyd Webber based it on poems by T. S. Eliot.
+3|Who has won the most Best Actor Oscars?|Daniel Day-Lewis|Jack Nicholson|Tom Hanks|Marlon Brando|He has won three.
+3|Which tempo marking means "slow and broad"?|Largo|Allegro|Presto|Andante|Allegro is fast, presto very fast and andante a walking pace.
+3|Which 1941 film is famous for the mystery word "Rosebud"?|Citizen Kane|Casablanca|Gone with the Wind|Vertigo|Orson Welles directed, co-wrote and starred in it at the age of 25.
+3|Who composed Boléro?|Maurice Ravel|Claude Debussy|Erik Satie|Camille Saint-Saëns|The same tune repeats again and again for about 15 minutes, getting steadily louder.
+3|Which singer was born Stefani Germanotta?|Lady Gaga|Madonna|Katy Perry|Gwen Stefani|She took her stage name from Queen's song "Radio Ga Ga".`},
 {id:'food',name:'Food & drink',c:'#ffd6a5',q:`
 1|What is the main ingredient in guacamole?|Avocado|Pea|Cucumber|Lime|Botanically, an avocado is a large berry with a single seed.
 1|Which fruit is dried to make raisins?|Grapes|Plums|Figs|Dates|Dried plums are called prunes.
@@ -375,6 +695,20 @@ const CATS=[
 1|After water, what is the most-drunk drink in the world?|Tea|Coffee|Milk|Cola|Billions of cups of tea are drunk around the world every day.
 1|What is sushi often wrapped in?|Seaweed|Rice paper|Lettuce|Banana leaf|The dried seaweed sheets are called nori.
 1|Which cheese tops a classic Margherita pizza?|Mozzarella|Cheddar|Parmesan|Feta|Around Naples, mozzarella is traditionally made from water buffalo milk.
+1|Which fruit is long, yellow and curved?|Banana|Lemon|Mango|Pineapple|Bananas are very slightly radioactive, because of the potassium in them.
+1|What are chips and French fries made from?|Potatoes|Rice|Corn|Wheat|Potatoes were first grown in the Andes of South America.
+1|Which animal gives most of the world's milk?|Cow|Goat|Sheep|Camel|In India, buffalo milk makes up nearly half of all the milk produced.
+1|What is bread mainly made from?|Flour|Rice|Sugar|Butter|Yeast makes bread rise by giving off bubbles of carbon dioxide.
+1|Which orange vegetable do rabbits famously love?|Carrot|Pumpkin|Sweet potato|Pepper|The first carrots were purple or yellow; orange ones became common in the Netherlands in the 1600s.
+1|Which Italian food is made of long thin strands?|Spaghetti|Ravioli|Lasagne|Risotto|"Spaghetti" means "little strings".
+1|Which drink is made from roasted beans?|Coffee|Tea|Juice|Lemonade|Legend says an Ethiopian goat herder noticed his goats dancing after eating coffee berries.
+1|What is the main ingredient of an omelette?|Eggs|Milk|Cheese|Flour|A good laying hen can lay around 300 eggs a year.
+1|Which fruit has a hard brown shell with water inside?|Coconut|Mango|Papaya|Melon|A coconut isn't a true nut; botanically it's a drupe, like a peach.
+1|Which country is famous for the croissant?|France|Italy|Germany|Spain|The croissant traces back to the Austrian kipferl.
+1|Which sweet treat is made from cacao beans?|Chocolate|Caramel|Toffee|Marshmallow|The Aztecs drank chocolate as a bitter, spicy drink.
+1|What colour is a ripe tomato usually?|Red|Blue|Purple|White|Botanically, a tomato is a fruit.
+1|Popcorn is made from which grain?|Corn|Rice|Wheat|Oats|It pops when water inside the kernel turns to steam and bursts it.
+1|Which frozen dessert is made from milk or cream and sugar?|Ice cream|Yoghurt|Custard|Jelly|Ice-cream cones became popular at the 1904 World's Fair in St. Louis.
 2|Which nut is used to make marzipan?|Almond|Peanut|Walnut|Cashew|Peanuts aren't nuts at all; they are legumes, like peas.
 2|What gives chilli peppers their heat?|Capsaicin|Caffeine|Citric acid|Menthol|Birds can't taste capsaicin, so they happily eat chillies and spread the seeds.
 2|Which spice is the most expensive by weight?|Saffron|Vanilla|Cardamom|Cinnamon|Each saffron thread is part of a crocus flower, picked by hand.
@@ -383,19 +717,59 @@ const CATS=[
 2|What is the main ingredient in hummus?|Chickpeas|Lentils|Peas|Black beans|"Hummus" is simply the Arabic word for chickpea.
 2|Which country does paella come from?|Spain|Mexico|Italy|Portugal|It comes from Valencia, where farm workers first cooked it over open fires.
 2|Which spice gives most curry powders their yellow colour?|Turmeric|Cumin|Paprika|Cinnamon|India grows most of the world's turmeric.
-3|Which spiky fruit is so smelly it's banned on Singapore's trains?|Durian|Jackfruit|Rambutan|Lychee|Its fans call it the king of fruits.
-3|Which food can last thousands of years if sealed?|Honey|Bread|Cheese|Butter|Pots of honey thousands of years old have been found in Egyptian tombs.
-3|What does "al dente" mean for pasta?|Firm to the bite|Very soft|Cooked in butter|Served cold|It literally means "to the tooth" in Italian.
-3|Which country grows the most coffee?|Brazil|Colombia|Ethiopia|Vietnam|Brazil grows about a third of the world's coffee; Vietnam comes second.
-3|What kind of pastry are éclairs made from?|Choux|Puff|Filo|Shortcrust|Steam puffs choux pastry up and leaves it hollow, ready to fill.
-3|Restaurant "wasabi" is often really made from what?|Horseradish|Ginger|Cucumber|Green chilli|Real wasabi root is hard to grow, so most is horseradish dyed green.`},
+2|Which spiky fruit is so smelly it's banned on Singapore's trains?|Durian|Jackfruit|Rambutan|Lychee|Its fans call it the king of fruits.
+2|Which food can last thousands of years if sealed?|Honey|Bread|Cheese|Butter|Pots of honey thousands of years old have been found in Egyptian tombs.
+2|What does "al dente" mean for pasta?|Firm to the bite|Very soft|Cooked in butter|Served cold|It literally means "to the tooth" in Italian.
+2|Which country grows the most coffee?|Brazil|Colombia|Ethiopia|Vietnam|Brazil grows about a third of the world's coffee; Vietnam comes second.
+2|What kind of pastry are éclairs made from?|Choux|Puff|Filo|Shortcrust|Steam puffs choux pastry up and leaves it hollow, ready to fill.
+2|Restaurant "wasabi" is often really made from what?|Horseradish|Ginger|Cucumber|Green chilli|Real wasabi root is hard to grow, so most is horseradish dyed green.
+2|Which country is kimchi from?|Korea|Japan|China|Thailand|There are hundreds of kinds, and it's eaten with almost every meal in Korea.
+2|What is miso mainly made from?|Fermented soybeans|Rice flour|Dried fish|Seaweed|Soybeans are fermented with salt and a mould called koji.
+2|Which nut goes into classic pesto alla genovese?|Pine nuts|Walnuts|Almonds|Cashews|The other ingredients are basil, garlic, hard cheese and olive oil.
+2|Which paprika-spiced stew is the national dish of Hungary?|Goulash|Borscht|Pierogi|Moussaka|Borscht is a beetroot soup from Ukraine and its neighbours.
+2|What is ghee?|Clarified butter|Cottage cheese|Sugar syrup|Mustard oil|With the milk solids removed, it keeps for months without a fridge.
+2|Which country does pad thai come from?|Thailand|Vietnam|Malaysia|Indonesia|It was promoted as a national dish in Thailand in the 1930s and 40s.
+3|Which chilli was the first to be measured at over 1 million Scoville heat units?|Bhut jolokia|Habanero|Carolina Reaper|Scotch bonnet|The "ghost pepper" comes from north-east India and was named the world's hottest in 2007.
+3|Which blue cheese must be aged in caves at a French village of the same name?|Roquefort|Stilton|Gorgonzola|Brie|Its blue veins come from a mould called Penicillium roqueforti.
+3|Which country grows the most vanilla?|Madagascar|Mexico|India|Indonesia|Outside Mexico, where it came from, vanilla flowers have to be pollinated by hand.
+3|What is the Japanese name for the savoury fifth basic taste?|Umami|Wasabi|Sake|Dashi|Chemist Kikunae Ikeda named it in 1908.
+3|Which fruit contains bromelain, an enzyme that softens meat?|Pineapple|Papaya|Kiwi|Fig|Papaya has a similar enzyme called papain.
+3|Which French sauce is made from butter, egg yolks and lemon juice?|Hollandaise|Béchamel|Velouté|Espagnole|It's the sauce on eggs Benedict.
+3|Which grain is sake brewed from?|Rice|Barley|Wheat|Millet|Sake is brewed more like beer than like wine.
+3|What does the kitchen phrase "mise en place" mean?|Everything in its place|Put on the heat|Serve immediately|A table for one|Chefs use it for preparing and laying out all ingredients before cooking.
+3|Saffron comes from which flower?|Crocus|Tulip|Lily|Marigold|It takes around 150 flowers to make a single gram of saffron.
+3|Which Indian state produces the most tea?|Assam|Kerala|Tamil Nadu|Sikkim|Assam grows about half of all India's tea.
+3|Which country grows the most cocoa beans?|Côte d'Ivoire|Ghana|Brazil|Ecuador|It grows close to 40% of the world's cocoa.
+3|What is the main ingredient of tabbouleh?|Parsley|Chickpeas|Aubergine|Lentils|It's mostly chopped parsley, with bulgur wheat, tomato, mint and lemon.
+3|Which Italian dessert's name means "pick me up"?|Tiramisu|Panna cotta|Cannoli|Zabaglione|It layers coffee-soaked biscuits with mascarpone cream.
+3|Which spice is the dried flower bud of a tree?|Clove|Nutmeg|Cinnamon|Cardamom|Cinnamon is tree bark and nutmeg is a seed.
+3|Japanese dashi stock is traditionally made from kombu and what?|Dried bonito flakes|Shiitake only|Soy sauce|Rice vinegar|Bonito flakes are shavings of smoked, dried skipjack tuna.
+3|Which country does halloumi cheese come from?|Cyprus|Greece|Turkey|Lebanon|It melts at such a high temperature that you can grill it.
+3|In which country was the Carolina Reaper chilli bred?|USA|Mexico|India|UK|It held the record for world's hottest chilli from 2013 until 2023.
+3|Which country grows the most tea?|China|India|Kenya|Sri Lanka|India comes second, and Kenya is the biggest exporter of black tea.
+3|Which surprising ingredient goes into Mexico's mole poblano sauce?|Chocolate|Coffee|Peanut butter|Banana|It also uses several kinds of dried chilli.
+3|Which Indian sweet is fried milk-dough balls soaked in syrup?|Gulab jamun|Rasgulla|Jalebi|Barfi|Rasgulla is soft cheese balls in syrup, and jalebi is fried batter spirals.`},
 {id:'ind',name:'India',c:'#ff9933',q:`
 1|What is the national animal of India?|Bengal tiger|Asiatic lion|Indian elephant|Indian peafowl|India is home to about three quarters of the world's wild tigers.
 1|Who is known as the "Father of the Nation" in India?|Mahatma Gandhi|Jawaharlal Nehru|Sardar Patel|B. R. Ambedkar|Gandhi's birthday, 2 October, is also the International Day of Non-Violence.
-1|Which monument in Agra was built in memory of Mumtaz Mahal?|Taj Mahal|Red Fort|Qutub Minar|India Gate|Shah Jahan had it built in white marble; it took about 20 years.
+1|Which monument in Agra was built in memory of Mumtaz Mahal?|Taj Mahal|Red Fort|Qutub Minar|India Gate|It took about 20 years to build, in white marble.
 1|What is the national bird of India?|Peacock|Parrot|Sparrow|Kingfisher|Only the males have the long shimmering tail.
 1|How many colour stripes are on India's national flag?|3|2|4|5|The wheel in the middle is the Ashoka Chakra, with 24 spokes.
 1|In which city is the Gateway of India?|Mumbai|Delhi|Kolkata|Chennai|It was built to mark the 1911 visit of King George V and Queen Mary.
+1|What is the capital of India?|New Delhi|Mumbai|Kolkata|Chennai|New Delhi was officially inaugurated as the capital in 1931.
+1|What is India's national flower?|Lotus|Rose|Marigold|Jasmine|The lotus grows in muddy water but blooms clean, a symbol of purity.
+1|On which date is India's Independence Day?|15 August|26 January|2 October|14 November|26 January is Republic Day, and 14 November is Children's Day.
+1|What is India's currency?|Rupee|Taka|Dinar|Yen|The ₹ symbol was adopted in 2010.
+1|Which festival is called the festival of lights?|Diwali|Holi|Eid|Pongal|Holi is the festival of colours.
+1|Which is India's most popular sport?|Cricket|Football|Hockey|Kabaddi|India played its first Test match at Lord's in 1932.
+1|Which mountain range lies along India's north?|Himalayas|Andes|Alps|Rockies|"Himalaya" means "abode of snow" in Sanskrit.
+1|Which ocean lies to the south of India?|Indian Ocean|Pacific Ocean|Atlantic Ocean|Arctic Ocean|It's the only ocean named after a country.
+1|Which state is famous for its backwaters and houseboats?|Kerala|Goa|Punjab|Rajasthan|Kerala's backwaters stretch for hundreds of kilometres of canals, rivers and lakes.
+1|Which city is known as the "Pink City"?|Jaipur|Udaipur|Jodhpur|Agra|It was painted pink to welcome the Prince of Wales in 1876. Jodhpur is the "Blue City".
+1|What is India's national fruit?|Mango|Banana|Apple|Guava|India grows almost half of the world's mangoes.
+1|Who was India's first Prime Minister?|Jawaharlal Nehru|Indira Gandhi|Lal Bahadur Shastri|Rajendra Prasad|His birthday, 14 November, is celebrated as Children's Day.
+1|Which city is the home of Bollywood?|Mumbai|Chennai|Hyderabad|Kolkata|The first Indian feature film, Raja Harishchandra, came out in 1913.
+1|Which animal is considered sacred by many Hindus?|Cow|Camel|Horse|Goat|India has one of the largest cattle populations in the world.
 2|Which river is considered the holiest in India?|Ganga|Yamuna|Godavari|Narmada|It flows about 2,500 km from the Himalayas to the Bay of Bengal.
 2|Who wrote India's national anthem, "Jana Gana Mana"?|Rabindranath Tagore|Bankim Chandra Chatterjee|Sarojini Naidu|Subramania Bharati|Tagore also wrote Bangladesh's national anthem and won the 1913 Nobel Prize for Literature.
 2|Which is India's largest state by area?|Rajasthan|Madhya Pradesh|Maharashtra|Uttar Pradesh|Rajasthan holds most of the Thar Desert.
@@ -403,20 +777,60 @@ const CATS=[
 2|Which cricketer is known as the "Master Blaster"?|Sachin Tendulkar|Virat Kohli|MS Dhoni|Kapil Dev|He was the first player to score 100 international centuries.
 2|What is the capital of Kerala?|Thiruvananthapuram|Kochi|Kozhikode|Thrissur|Kerala has one of the highest literacy rates in India.
 2|Which classical dance comes from Tamil Nadu?|Bharatanatyam|Kathak|Kathakali|Odissi|Kathakali is from Kerala, Kathak from northern India and Odissi from Odisha.
-3|In which year did India become a republic?|1950|1947|1952|1948|The Constitution came into force on 26 January 1950, celebrated as Republic Day.
+2|In which year did India become a republic?|1950|1947|1952|1948|The Constitution came into force on 26 January 1950, celebrated as Republic Day.
+2|What is India's national song?|Vande Mataram|Jana Gana Mana|Saare Jahan Se Achha|Ae Mere Watan Ke Logo|Bankim Chandra Chatterjee wrote it in the 1870s. "Jana Gana Mana" is the national anthem.
+2|What is the southern tip of mainland India?|Kanyakumari|Rameswaram|Puducherry|Kochi|There the Arabian Sea, the Bay of Bengal and the Indian Ocean meet.
+2|Which planet did India's Mangalyaan mission orbit?|Mars|Venus|Jupiter|Mercury|In 2014 India became the first country to reach Mars orbit on its first try.
+2|Chess is believed to have begun in India under which name?|Chaturanga|Pachisi|Kabaddi|Pallanguzhi|The name means the "four parts" of an army: infantry, cavalry, elephants and chariots.
+2|Which Mughal emperor built the Taj Mahal?|Shah Jahan|Akbar|Babur|Aurangzeb|He was later imprisoned by his son Aurangzeb in Agra Fort, with a view of the Taj.
+2|How many states does India have?|28|29|25|30|There are also 8 union territories.
+2|Who was India's first President?|Rajendra Prasad|S. Radhakrishnan|Zakir Husain|V. V. Giri|He is the only president to have served two full terms.
+2|Which state has the most people?|Uttar Pradesh|Maharashtra|Bihar|West Bengal|If it were a country, it would be among the five most populous in the world.
+2|In which city is the Charminar?|Hyderabad|Lucknow|Delhi|Bhopal|It was built in 1591.
+2|Who was India's first woman Prime Minister?|Indira Gandhi|Sarojini Naidu|Pratibha Patil|Sushma Swaraj|She was the daughter of Jawaharlal Nehru.
+2|Which state is called the "Land of Five Rivers"?|Punjab|Haryana|Bihar|Assam|"Punj" means five and "ab" means water.
+2|Which city is called the "Silicon Valley of India"?|Bengaluru|Hyderabad|Pune|Chennai|It's also known as the Garden City.
 3|Who was the first Indian to travel to space?|Rakesh Sharma|Kalpana Chawla|Sunita Williams|Shubhanshu Shukla|In 1984 he told the Prime Minister that India looked "Saare Jahan Se Achha" from space.
 3|Which Indian scientist won the 1930 Nobel Prize in Physics?|C. V. Raman|Homi Bhabha|S. N. Bose|Jagadish Chandra Bose|National Science Day, 28 February, marks his discovery of the Raman effect in 1928.
 3|Which ancient university in Bihar drew students from across Asia?|Nalanda|Takshashila|Vikramashila|Kanchipuram|Students came from as far as China and Korea; its library is said to have burned for months.
-3|Chess is believed to have begun in India under which name?|Chaturanga|Pachisi|Kabaddi|Pallanguzhi|The name means the "four parts" of an army: infantry, cavalry, elephants and chariots.
-3|What is the southern tip of mainland India?|Kanyakumari|Rameswaram|Puducherry|Kochi|There the Arabian Sea, the Bay of Bengal and the Indian Ocean meet.
-3|Which planet did India's Mangalyaan mission orbit?|Mars|Venus|Jupiter|Mercury|In 2014 India became the first country to reach Mars orbit on its first try.`},
+3|What is the longest river flowing entirely within India?|Godavari|Ganga|Narmada|Krishna|It's sometimes called the "Dakshin Ganga", the Ganga of the south.
+3|Who was the first Mughal emperor?|Babur|Humayun|Akbar|Shah Jahan|He won the First Battle of Panipat in 1526.
+3|Which mathematician wrote the Aryabhatiya in 499 CE?|Aryabhata|Brahmagupta|Bhaskara II|Varahamihira|India's first satellite, launched in 1975, was named after him.
+3|Which emperor turned to Buddhism after the Kalinga war?|Ashoka|Chandragupta Maurya|Harsha|Kanishka|His lion capital at Sarnath is India's national emblem.
+3|In which year was the Battle of Plassey fought?|1757|1857|1764|1707|It gave the British East India Company control of Bengal.
+3|Who founded the Maurya Empire?|Chandragupta Maurya|Ashoka|Bindusara|Bimbisara|His adviser Chanakya is said to have written the Arthashastra.
+3|What is India's highest civilian award?|Bharat Ratna|Padma Vibhushan|Param Vir Chakra|Padma Shri|Sachin Tendulkar became its youngest recipient in 2014, at 40.
+3|Who won independent India's first individual Olympic gold medal?|Abhinav Bindra|Neeraj Chopra|Milkha Singh|P. V. Sindhu|He won the 10 m air rifle at Beijing 2008.
+3|Which is the oldest mountain range in India?|Aravalli|Himalayas|Western Ghats|Vindhya|The Aravallis are hundreds of millions of years older than the Himalayas.
+3|What was the code name of India's first nuclear test, in 1974?|Smiling Buddha|Operation Shakti|Agni|Prithvi|Operation Shakti was the name of the 1998 tests at Pokhran.
+3|When was independent India's first general election held?|1951–52|1947|1950|1955|Voting was spread over about four months.
+3|Who was the first Indian woman to win an Olympic medal?|Karnam Malleswari|P. T. Usha|Saina Nehwal|Mary Kom|She won bronze in weightlifting at Sydney 2000.
+3|Which was the first Indian state formed on the basis of language, in 1953?|Andhra State|Kerala|Gujarat|Maharashtra|Potti Sriramulu's fast unto death led to its creation.
+3|Which Chola king sent a naval expedition to Southeast Asia in the 11th century?|Rajendra Chola I|Rajaraja Chola I|Karikala|Kulothunga I|His father, Rajaraja I, built the Brihadeeswarar Temple at Thanjavur.
+3|Which Gujarat stepwell, a UNESCO World Heritage Site, appears on the ₹100 note?|Rani ki Vav|Adalaj Stepwell|Chand Baori|Agrasen ki Baoli|It was built in the 11th century at Patan.
+3|Who wrote the Sanskrit play Abhijnanashakuntalam?|Kalidasa|Valmiki|Tulsidas|Bhasa|Its 1789 English translation made it one of the first Indian works known in Europe.
+3|Who is known as the "Missile Man of India"?|A. P. J. Abdul Kalam|Vikram Sarabhai|Homi Bhabha|Satish Dhawan|He was President of India from 2002 to 2007.`},
 {id:'wor',name:'Words',c:'#ff8fa3',q:`
 1|What is the plural of "mouse"?|Mice|Mouses|Meese|Mousen|For computer mice, people say both "mice" and "mouses".
 1|What is the plural of "child"?|Children|Childs|Childes|Childrens|"Children" is one of the few English plurals ending in -en, like "oxen".
-1|How many letters are in the English alphabet?|26|24|28|25|The most common letter in English writing is E.
-1|What is a word that means the same as another word?|Synonym|Antonym|Homophone|Acronym|An antonym means the opposite.
+1|How many letters are in the English alphabet?|26|24|28|25|J was one of the last letters to be added to the alphabet.
+1|What is a word that means the same as another word called?|Synonym|Antonym|Homophone|Acronym|An antonym means the opposite.
 1|Which of these words is a palindrome?|Racecar|Raccoon|Rotten|Ranger|A palindrome reads the same backwards, like "Was it a car or a cat I saw?"
 1|What is the past tense of "run"?|Ran|Runned|Running|Runs|"Run" has hundreds of meanings in the Oxford English Dictionary, more than almost any word.
+1|What is the opposite of "hot"?|Cold|Warm|Wet|Dry|Words with opposite meanings are called antonyms.
+1|How many vowels are in the English alphabet?|5|6|4|7|A, E, I, O and U, though Y sometimes acts as a vowel too.
+1|Which word rhymes with "cat"?|Hat|Cup|Dog|Sun|"Orange" is famous for having no perfect rhyme in English.
+1|Which punctuation mark ends a question?|Question mark|Full stop|Comma|Colon|Spanish also puts an upside-down one, ¿, at the start.
+1|Which of these words is a colour?|Purple|Table|Happy|Run|Purple dye was once so costly that only royalty could wear it.
+1|What is the plural of "foot"?|Feet|Foots|Feets|Footes|Tooth becomes teeth and goose becomes geese in the same way.
+1|Which of these words is a verb (an action word)?|Jump|Chair|Blue|Happy|Every complete English sentence needs a verb.
+1|What do we call a person who writes books?|Author|Painter|Chef|Pilot|Many famous authors wrote under pen names.
+1|What do you use a dictionary for?|Looking up what words mean|Telling the time|Counting money|Drawing maps|The first full Oxford English Dictionary took about 70 years to complete.
+1|Which fruit's name is also a colour?|Orange|Apple|Grape|Banana|The fruit came first; "orange" wasn't used as a colour word in English until the 1500s.
+1|How many letters are in the word "alphabet"?|8|7|9|6|"Alphabet" comes from alpha and beta, the first two Greek letters.
+1|What is the opposite of "happy"?|Sad|Glad|Funny|Lucky|"Happy" comes from "hap", an old word for luck.
+1|Which letter is silent in "knee"?|K|N|E|None|Hundreds of years ago, the K in "knee" was actually pronounced.
+1|What is the short form of "do not"?|Don't|Didn't|Doesn't|Won't|"Won't" comes from an old form, "wol not".
 2|What is a group of crows called?|A murder|A parliament|A pride|A gaggle|A parliament is owls, a pride is lions, and a gaggle is geese.
 2|What does "RSVP" on an invitation ask you to do?|Reply|Bring a gift|Dress smartly|Arrive early|It's short for the French "répondez s'il vous plaît", please reply.
 2|What is a haiku?|A short Japanese poem|A martial art|A type of noodle|A paper-folding craft|A classic haiku has three lines of 5, 7 and 5 syllables.
@@ -426,11 +840,37 @@ const CATS=[
 2|Which word is an anagram of "listen"?|Silent|Lenses|Tilers|Stolen|"Listen" also rearranges into "tinsel" and "enlist".
 2|Which sentence uses every letter of the alphabet?|The quick brown fox jumps over the lazy dog|A stitch in time saves nine|Every good boy deserves fruit|She sells seashells by the seashore|A sentence like this is called a pangram, used for testing typewriters and fonts.
 2|In the word "pneumonia", which letter is silent?|P|N|M|U|"Pneumo" comes from the Greek word for lungs.
-3|What is the fear of spiders called?|Arachnophobia|Agoraphobia|Claustrophobia|Acrophobia|Acrophobia is a fear of heights; claustrophobia a fear of tight spaces.
+2|What is the fear of spiders called?|Arachnophobia|Agoraphobia|Claustrophobia|Acrophobia|Acrophobia is a fear of heights; claustrophobia a fear of tight spaces.
+2|What does "ad hoc" mean?|For this purpose only|Before noon|In the beginning|And so on|It's Latin. "And so on" is "et cetera", or etc.
+2|What are words like "buzz", "hiss" and "pop", which sound like their meaning, called?|Onomatopoeia|Alliteration|Rhyme|Metaphor|The word comes from Greek for "making a name".
+2|What is a group of geese on the ground called?|A gaggle|A pod|A swarm|A troop|When geese are flying, the group is called a skein.
+2|What is the past tense of "swim"?|Swam|Swimmed|Swimmen|Swums|"Swum" is used after "have", as in "I have swum".
+2|What is the comparative form of "good"?|Better|Gooder|Best|More good|"Best" is the superlative form.
+2|What does the prefix "un-" do to a word like "kind"?|Makes it mean the opposite|Makes it plural|Makes it past tense|Makes it a verb|"Unhappy", "undo" and "unkind" all work this way.
+2|"Safari" came into English from which language?|Swahili|Hindi|Spanish|Zulu|It means "journey" in Swahili, which borrowed it from Arabic.
+2|What do we call words that sound alike but mean different things, like "bear" and "bare"?|Homophones|Synonyms|Antonyms|Acronyms|"Right", "write" and "rite" all sound the same.
+2|What is a simile?|A comparison using "like" or "as"|A word that rhymes|A short poem|An exaggeration|"As brave as a lion" is a simile; "he is a lion" is a metaphor.
+2|What does "e.g." stand for?|For example|End game|Each given|Exact guess|It's short for the Latin "exempli gratia".
 3|"Schadenfreude" is a German word for what feeling?|Joy at someone else's bad luck|Longing for faraway places|Cosy comfort|Fear of missing out|Longing for faraway places is "wanderlust", another German word English borrowed.
 3|What is another name for the # symbol?|Octothorpe|Ampersand|Asterisk|Caret|& is the ampersand, * the asterisk and ^ the caret.
-3|What does "ad hoc" mean?|For this purpose only|Before noon|In the beginning|And so on|It's Latin. "And so on" is "et cetera", or etc.
-3|Which languages gave English "shampoo", "jungle" and "pyjamas"?|Hindi and Urdu|Arabic|Malay|Portuguese|"Shampoo" comes from "champo", meaning to press or massage.`}
+3|Which languages gave English "shampoo", "jungle" and "pyjamas"?|Hindi and Urdu|Arabic|Malay|Portuguese|"Shampoo" comes from "champo", meaning to press or massage.
+3|What is "petrichor"?|The smell of rain on dry earth|A type of rock|A bird's song|A Greek column|Two Australian scientists coined the word in 1964.
+3|What is a word that blends two others, like "brunch", called?|Portmanteau|Palindrome|Oxymoron|Spoonerism|Lewis Carroll made the term popular in Through the Looking-Glass.
+3|What is an oxymoron?|Two contradictory words used together|A word that imitates a sound|A sentence using every letter|A made-up word|"Deafening silence" and "jumbo shrimp" are oxymorons.
+3|Which is the most common letter in written English?|E|A|T|S|T is the most common first letter of English words.
+3|What does "sesquipedalian" mean?|Using long words|Walking on three legs|Lasting 150 years|Fond of sweets|It comes from Latin for "a foot and a half long".
+3|What is a spoonerism?|Swapping the first sounds of two words|A word that reads the same backwards|A spoon-shaped letter|A made-up word|Named after Reverend William Spooner, as in "you have hissed all my mystery lectures".
+3|What does "carpe diem" mean?|Seize the day|Buyer beware|Always faithful|I came, I saw, I conquered|"Caveat emptor" means buyer beware, and "semper fidelis" always faithful.
+3|The word "robot" comes from which language?|Czech|Russian|German|Japanese|It first appeared in Karel Čapek's 1920 play R.U.R., from "robota", forced labour.
+3|What number is hidden in the origin of the word "quarantine"?|40|14|100|7|It comes from the Italian "quaranta giorni", the 40 days ships had to wait in Venice.
+3|What does the Japanese word "tsunami" literally mean?|Harbour wave|Big storm|Moving earth|Angry sea|"Tsu" means harbour and "nami" means wave.
+3|Which English word comes from the chariot of the god Jagannath in Puri?|Juggernaut|Bungalow|Thug|Loot|Bungalow, thug and loot also came into English from Indian languages.
+3|What is "hygge"?|A Danish word for cosy contentment|A Norwegian fish dish|A Swedish dance|A Finnish sauna|It was shortlisted for the Oxford Word of the Year in 2016.
+3|Which plural of "octopus" do most dictionaries prefer?|Octopuses|Octopi|Octopodes|Octopussies|"Octopi" comes from the mistaken idea that the word is Latin; it's Greek.
+3|What figure of speech is "the wind whispered through the trees"?|Personification|Simile|Hyperbole|Alliteration|Personification gives human actions to things that aren't human.
+3|What does "bona fide" mean?|Genuine|Good food|Well done|Borrowed|It's Latin for "in good faith".
+3|What is the name for repeating the first sound, as in "Peter Piper picked a peck"?|Alliteration|Assonance|Anaphora|Onomatopoeia|Tongue twisters are full of alliteration.
+3|What is the small dot over a lowercase "i" or "j" called?|Tittle|Jot|Serif|Umlaut|It appears in the phrase "every jot and tittle", meaning every tiny detail.`}
 ];
 const MIX={id:'mix',name:'Mixed',c:'#f4f1ff'},RND={id:'rnd',name:'Surprise me',c:'#dfe4fb'};
 const Q={};
