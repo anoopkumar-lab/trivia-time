@@ -1,15 +1,22 @@
 # Trivia Time
 
-A game-show trivia quiz with 660 questions (60 per category, 20 at each difficulty), each followed by a fun fact.
+A game-show trivia quiz with over 2,000 questions in two styles. More are being added in batches.
 
-- **Start quiz** for mixed questions from every category, or pick one of **11 categories:** General knowledge, Science, Space, Geography, History, Animals, Sports, Movies & music, Food & drink, India and Words (or **Surprise me** for a random one)
-- **5 ways to play:** Classic (10 questions, 20 seconds each), Blitz (60 seconds, as many as you can), Survival (3 lives, gets harder, extra life every 10 right), Chill (no clock) and **2 players** taking turns on one phone
-- Easy, Medium or Hard question filter
-- Lifelines: 50:50, +10 seconds and Skip
-- A Home button on the results screen takes you straight back
-- Streak multipliers (x2 at 3 in a row, x3 at 6), stars, best score per mode and category, saved in the browser
-- Questions you haven't seen come first
-- Synthesised sound effects with a mute button; keys 1 to 4 to answer, Enter for next, M to mute
+## Casual
+Light, fun topics, each answer followed by a fun fact.
+- **16 categories:** General knowledge, Science, Space, Geography, History, Animals, Sports, Movies & music, Food & drink, India, Words, Tech & inventions, Human body, Myths & legends, Art & books and Cars & travel (or **Surprise me**)
+- **5 ways to play:** Classic, Blitz, Survival, Chill and **2 players** on one phone
+- Lifelines: 50:50, +10 seconds and Skip; streak multipliers, stars and best scores
+
+## Competitive
+Exam-style practice for UPSC, state PSC, bank, SSC and other exams, with an explanation for every answer.
+- Pick **World**, **India** or **Mixed**
+- **13 subjects:** Indian history, Indian geography, Polity & Constitution, Economy & banking, Art & culture, India GK, World history, World geography, World affairs & organisations, Science, Environment, Sports and Books & awards
+- **Modes:** Practice (10 questions, no clock), Mock test (25 questions in 15 minutes, +2 right, −2/3 wrong, 0 blank), Timed (30 seconds each) and Rapid fire (60 seconds)
+
+Easy, Medium or Hard filter in both styles. Questions you haven't seen come first. Keys 1 to 4 to answer, Enter for next, M to mute.
+
+Questions live in `data/<category>.json`, one string per question: `difficulty|question|answer|wrong|wrong|wrong|fact`.
 
 **Play:** https://anoopkumar-lab.github.io/trivia-time/
 
