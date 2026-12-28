@@ -112,6 +112,7 @@ h1,h2,h3,.ds{font-family:"Lilita One",Nunito,sans-serif;font-weight:400;line-hei
 .a.wrong{background:var(--bad);color:#fff;box-shadow:0 5px 0 #b52a2a;animation:shake .4s}
 .a.dim{opacity:.45}
 .a.gone{visibility:hidden}
+.ans.done .a.gone{display:none}
 @keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
 .lifes{display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap}
 .life{display:flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:var(--soft);font-weight:900;min-height:44px}
@@ -122,6 +123,8 @@ h1,h2,h3,.ds{font-family:"Lilita One",Nunito,sans-serif;font-weight:400;line-hei
 .fact h3{font-size:24px;margin-bottom:4px}
 .fact p{margin:0 0 12px}
 .fact .dyk{font-weight:900}
+.fact .go{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:4px;font-size:clamp(24px,6vw,28px);min-height:64px;padding:14px 20px;border-radius:16px}
+.fact .go svg{width:26px;height:26px;flex:none}
 .go{background:var(--ink);color:#fff;border-radius:14px;padding:12px 22px;font:400 20px "Lilita One",sans-serif;min-height:48px;box-shadow:0 4px 0 rgba(0,0,0,.3)}
 .go:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.3)}
 .go.alt{background:#fff;color:var(--ink)}
@@ -1032,6 +1035,7 @@ function render(fresh){
  
   $('qcard').classList.remove('pop');void $('qcard').offsetWidth;$('qcard').classList.add('pop')}
  const L=G.last;
+ $('ans').classList.toggle('done',G.phase==='reveal');
  $('ans').innerHTML=G.opts.map((o,i)=>{let cl='a';if(G.gone.includes(i))cl+=' gone';
   if(G.phase==='reveal'){if(o===q.a)cl+=' right';else if(L&&L.k===i)cl+=' wrong';else cl+=' dim'}
   return `<button class="${cl}" data-k="${i}" ${G.phase!=='ask'?'disabled':''}><b class="lt" style="--c:${LCOL[i]}">${LETTERS[i]}</b><span>${esc(o)}</span></button>`}).join('');
@@ -1041,7 +1045,7 @@ function render(fresh){
   const over=(G.mode==='survival'&&G.lives<=0)||(m.n&&G.i>=m.n);
   const h=L.ok?(['Correct!','Nailed it!','Spot on!','Brilliant!'][Math.random()*4|0]+` +${fmt(L.pts)}`):L.timeout?"Time's up!":'Not quite!';
   const nextLbl=over?'See results':G.mode==='duel'?`${esc(G.names[G.i%2])}, you're up`:'Next question';
-  f=`<div class="fact"><h3>${h}</h3>${L.ok?'':`<p>The answer is <b>${esc(q.a)}</b>.</p>`}${L.bonus?'<p><b>10 right! You earned an extra life.</b></p>':''}<p><span class="dyk">Did you know?</span> ${esc(q.f)}</p><button class="go" id="next">${nextLbl}</button></div>`}
+  f=`<div class="fact"><h3>${h}</h3>${L.ok?'':`<p>The answer is <b>${esc(q.a)}</b>.</p>`}${L.bonus?'<p><b>10 right! You earned an extra life.</b></p>':''}<p><span class="dyk">Did you know?</span> ${esc(q.f)}</p><button class="go" id="next">${nextLbl}<svg viewBox="0 0 24 24" fill="none" stroke="#ffc233" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>`}
  $('fact').innerHTML=f;
  if(f&&!fresh){const n=$('next');n.focus({preventScroll:true});setTimeout(()=>n.scrollIntoView({block:'nearest',behavior:'smooth'}),60)}
 }
