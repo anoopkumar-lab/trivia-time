@@ -4,7 +4,7 @@ A game-show trivia quiz with over 5200 questions in two styles. More are being a
 
 ## Casual
 Light, fun topics, each answer followed by a fun fact.
-- **16 categories:** General knowledge, Science, Space, Geography, History, Animals, Sports, Movies & music, Food & drink, India, Words, Tech & inventions, Human body, Myths & legends, Art & books and Cars & travel (or **Surprise me**)
+- **17 categories:** General knowledge, Science, Space, Geography, History, Animals, Sports, Movies & music, Bollywood & TV, Food & drink, India, Words, Tech & inventions, Human body, Myths & legends, Art & books and Cars & travel (or **Surprise me**)
 - **5 ways to play:** Classic, Blitz, Survival, Chill and **2 players** on one phone
 - Lifelines: 50:50, +10 seconds and Skip; streak multipliers, stars and best scores
 
