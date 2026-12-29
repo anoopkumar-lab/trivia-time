@@ -242,7 +242,8 @@ const CATS=[
 {id:'gsci',t:'p',r:'x',name:'General science',short:'Science',c:'#2ec4b6'},
 {id:'env',t:'p',r:'x',name:'Environment & ecology',short:'Environment',c:'#a8e05f'},
 {id:'spt',t:'p',r:'x',name:'Sports GK',short:'Sports',c:'#ff7a59'},
-{id:'awd',t:'p',r:'x',name:'Books, awards & people',short:'Books & awards',c:'#f7c873'}
+{id:'awd',t:'p',r:'x',name:'Books, awards & people',short:'Books & awards',c:'#f7c873'},
+{id:'cur',t:'p',r:'x',name:'Current affairs 2025–26',short:'Current affairs',c:'#7fd8ff'}
 ];
 const REGS=[['w','World'],['i','India'],['x','Mixed']];
 const Q={},LOADED={};
@@ -281,6 +282,7 @@ pol:`<path d="M24 5v34M14 42h20" stroke="${W}" stroke-width="4" stroke-linecap="
 ieco:`<circle cx="24" cy="24" r="19" fill="${W}"/><circle cx="24" cy="24" r="14.5" fill="none" stroke="var(--c)" stroke-width="2"/><text x="24" y="32" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="22" fill="var(--c)">₹</text>`,
 icul:`<path d="M24 5c-6 8-6 14 0 19 6-5 6-11 0-19z" fill="${W}"/><path d="M24 12c-2.5 4-2.5 7 0 9.5 2.5-2.5 2.5-5.5 0-9.5z" fill="var(--c)"/><path d="M4 27h40c-3 9-11 14-20 14S7 36 4 27z" fill="${W}"/><path d="M10 31h28" stroke="var(--c)" stroke-width="2.4" stroke-linecap="round"/>`,
 env:`<path d="M41 6C19 6 8 17 8 31c0 4 1 7 3 10 3-12 11-19 21-24-8 6-14 13-17 23 18 3 28-11 26-34z" fill="${W}"/>`,
+cur:`<rect x="8" y="10" width="28" height="30" rx="3" fill="${W}"/><path d="M36 16h4v20a4 4 0 0 1-4 4" stroke="${W}" stroke-width="3" fill="none"/><rect x="12" y="15" width="20" height="7" rx="1" fill="var(--c)"/><path d="M12 27h20M12 32h20M12 36h13" stroke="var(--c)" stroke-width="2.5"/>`,
 awd:`<path d="M14 6h20v10a10 10 0 0 1-20 0z" fill="${W}"/><path d="M14 9H7a7 7 0 0 0 8 10M34 9h7a7 7 0 0 1-8 10" stroke="${W}" stroke-width="3" fill="none"/><path d="M21 26h6v7h-6z" fill="${W}"/><rect x="14" y="33" width="20" height="8" rx="2" fill="${W}"/><path d="M24 9l1.6 3.3 3.6.5-2.6 2.5.6 3.6-3.2-1.7-3.2 1.7.6-3.6-2.6-2.5 3.6-.5z" fill="var(--c)"/>`,
 igk:`<path d="M24 4l6 13 14 1.5-10.5 9.5 3 14L24 35l-12.5 7 3-14L4 18.5 18 17z" fill="${W}"/><circle cx="24" cy="24" r="5" fill="var(--c)"/>`,
 worg:`<circle cx="24" cy="22" r="14" fill="${W}"/><path d="M10 22h28M24 8c-5 5-5 23 0 28M24 8c5 5 5 23 0 28" stroke="var(--c)" stroke-width="2.2" fill="none"/><path d="M6 30c2 8 9 13 18 13s16-5 18-13" stroke="${W}" stroke-width="3.5" fill="none" stroke-linecap="round"/>`
