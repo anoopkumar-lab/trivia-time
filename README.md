@@ -1,6 +1,6 @@
 # Trivia Time
 
-A game-show trivia quiz with over 5500 questions in two styles. More are being added in batches.
+A game-show trivia quiz with over 5600 questions in two styles. More are being added in batches.
 
 ## Casual
 Light, fun topics, each answer followed by a fun fact.
