@@ -1,6 +1,6 @@
 # Trivia Time
 
-A game-show trivia quiz with over 5200 questions in two styles. More are being added in batches.
+A game-show trivia quiz with over 5300 questions in two styles. More are being added in batches.
 
 ## Casual
 Light, fun topics, each answer followed by a fun fact.
@@ -11,8 +11,12 @@ Light, fun topics, each answer followed by a fun fact.
 ## Competitive
 Exam-style practice for UPSC, state PSC, bank, SSC and other exams, with an explanation for every answer.
 - Pick **World**, **India** or **Mixed**
-- **13 subjects:** Indian history, Indian geography, Polity & Constitution, Economy & banking, Art & culture, India GK, World history, World geography, World affairs & organisations, Science, Environment, Sports and Books & awards
+- **14 subjects:** Indian history, Indian geography, Polity & Constitution, Economy & banking, Art & culture, India GK, World history, World geography, World affairs & organisations, Science, Environment, Sports, Books & awards and Current affairs 2025–26
 - **Modes:** Practice (10 questions, no clock), Mock test (25 questions in 15 minutes, +2 right, −2/3 wrong, 0 blank), Timed (30 seconds each) and Rapid fire (60 seconds)
+
+## In both styles
+- **Daily challenge:** the same 10 questions for everyone each day (3 easy, 4 medium, 3 hard), with a day streak
+- **Revise mistakes:** every question you get wrong is saved, and you replay them until you get them right
 
 Easy, Medium or Hard filter in both styles. Questions you haven't seen come first. Keys 1 to 4 to answer, Enter for next, M to mute.
 
